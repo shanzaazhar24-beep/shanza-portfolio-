@@ -1,0 +1,11 @@
+{
+  "name": "shanza-portfolio-tests",
+  "private": true,
+  "description": "Browser regression tests for the portfolio (kept separate from the site, which has no build step)",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

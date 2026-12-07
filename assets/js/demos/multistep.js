@@ -4,16 +4,17 @@
 (() => {
   let s = 0;
   const f = $$('#a1 fieldset'), pg = $$('#a1p li'), m = $('#a1m'), g = id => $('#' + id).value.trim();
+  const LAST = f.length - 1;   // review step (3)
 
   function show(n) {
     s = n;
     f.forEach((x, i) => x.hidden = i !== n);
     pg.forEach((l, i) => l.classList.toggle('on', i <= n));
     $('#a1b').hidden = !n;
-    $('#a1x').hidden = n === 3;
-    $('#a1c').hidden = n !== 3;
+    $('#a1x').hidden = n === LAST;
+    $('#a1c').hidden = n !== LAST;
     m.textContent = '';
-    if (n === 3) rows($('#a1v'), [['Name', g('a1n')], ['Email', g('a1e')], ['Service', g('a1s')], ['Requirements', g('a1r')]]);
+    if (n === LAST) rows($('#a1v'), [['Name', g('a1n')], ['Email', g('a1e')], ['Service', g('a1s')], ['Requirements', g('a1r')]]);
   }
 
   function chk() {
@@ -26,10 +27,14 @@
     return '';
   }
 
-  $('#a1x').onclick = () => { const e = chk(); e ? m.textContent = e : show(s + 1); };
+  function next() { const e = chk(); e ? m.textContent = e : show(s + 1); }
+
+  $('#a1x').onclick = next;
   $('#a1b').onclick = () => show(s - 1);
   $('#a1').addEventListener('submit', e => {
     e.preventDefault();
+    /* Pressing Enter in a field submits the form: before the last step, treat it as "Next" */
+    if (s < LAST) { next(); return; }
     $('#a1').hidden = true; $('#a1p').hidden = true; $('#a1d').hidden = false;
   });
   $('#a1r2').onclick = () => {

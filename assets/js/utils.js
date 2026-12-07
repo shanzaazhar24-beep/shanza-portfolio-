@@ -18,6 +18,57 @@ function toast(m) {
 /* Basic email format check */
 const okE = x => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
 
+/* ---- Safe rendering ----------------------------------------------------
+   Content from data.js / config.js (and later Supabase) is never parsed as
+   HTML. h() builds elements; strings become text nodes, so tags or scripts
+   inside data show as plain text.
+     h('p', { class: 'note' }, 'Hello ', h('b', {}, name))
+   Props: class, text, style (object of CSS properties), on<Event> (function),
+   anything else becomes an attribute. null/false props and children are skipped. */
+function h(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'style') Object.assign(e.style, v);
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...kids.flat(Infinity).filter(c => c != null && c !== false));
+  return e;
+}
+
+/* Icon as an element. Icon markup comes only from the fixed list in icons.js. */
+const tpl = document.createElement('template');
+function icon(n, s) {
+  tpl.innerHTML = I(n, s);
+  return tpl.content.firstElementChild;
+}
+
+/* Only allow web, email and phone links (or relative paths) — never javascript: or data: */
+function safeUrl(u) {
+  if (!u) return '';
+  try {
+    const url = new URL(String(u), document.baseURI);
+    const ok = ['http:', 'https:', 'mailto:', 'tel:'].includes(url.protocol)
+      || url.protocol === new URL(document.baseURI).protocol;   // relative path (also when opened from disk)
+    return ok ? url.href : '';
+  } catch (e) { return ''; }
+}
+
+/* ---- Dates (visitor's local time, not UTC) ---- */
+const pad2 = n => String(n).padStart(2, '0');
+/* Date → 'YYYY-MM-DD' in local time */
+const localISO = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+/* 'YYYY-MM-DD' + n days → 'YYYY-MM-DD' */
+const addDays = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); return localISO(new Date(y, m - 1, d + n)); };
+/* Whole days between two 'YYYY-MM-DD' strings */
+const daysBetween = (a, b) => {
+  const t = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  return Math.round((t(b) - t(a)) / 864e5);
+};
+
 /* Fill a .sum element with label/value rows, using textContent (safe for user input) */
 function rows(el, L) {
   el.replaceChildren();

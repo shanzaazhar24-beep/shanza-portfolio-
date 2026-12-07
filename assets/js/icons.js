@@ -1,6 +1,7 @@
 /* ==========================================================================
    icons.js — inline SVG icon paths (Lucide-style, 24×24 stroke icons)
-   Usage: I('mail', 20) returns an <svg> string.
+   Usage: I('mail', 20) returns an <svg> string (trusted markup — only for
+   these fixed icons). To place an icon next to data, use icon() from utils.js.
    ========================================================================== */
 const P = {
   code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',

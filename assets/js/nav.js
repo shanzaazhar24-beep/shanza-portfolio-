@@ -3,17 +3,31 @@
    scroll-reveal
    ========================================================================== */
 (() => {
-  /* Mobile menu */
-  $('#burger').innerHTML = I('menu', 20);
-  $('#burger').onclick = () => {
-    const o = $('#menu').classList.toggle('open');
-    $('#burger').setAttribute('aria-expanded', o);
-    $('#burger').innerHTML = I(o ? 'x' : 'menu', 20);
-  };
-  $$('#menu a').forEach(a => a.onclick = () => {
-    $('#menu').classList.remove('open');
-    $('#burger').innerHTML = I('menu', 20);
+  /* Mobile menu — one function keeps the class, icon, label and aria-expanded in sync */
+  const menu = $('#menu'), burger = $('#burger');
+  const isOpen = () => menu.classList.contains('open');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    burger.innerHTML = I(open ? 'x' : 'menu', 20);
+  }
+  setMenu(false);
+  burger.onclick = () => setMenu(!isOpen());
+  $$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  /* Escape closes the menu and returns focus to the menu button */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isOpen()) { setMenu(false); burger.focus(); }
   });
+  /* Tap/click outside the header closes the menu.
+     composedPath() is used because the button's icon is swapped during the click,
+     which detaches e.target from the page before this listener runs. */
+  const header = $('header.nav');
+  document.addEventListener('click', e => {
+    if (isOpen() && !e.composedPath().includes(header)) setMenu(false);
+  });
+  /* Growing past the mobile breakpoint resets the menu */
+  matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
   /* Back to top + copyright year */
   $('#top').innerHTML = I('up', 18);

@@ -1,12 +1,15 @@
 /* ==========================================================================
    theme.js — light/dark toggle.
-   The saved theme is applied earlier by a tiny inline script in <head>,
-   so the page never flashes the wrong theme.
+   The starting theme is set earlier by a tiny inline script in <head>
+   (saved choice, otherwise the device setting), so the page never flashes
+   the wrong theme. Until the visitor clicks the toggle, the page follows
+   changes to the device's light/dark setting.
    ========================================================================== */
 (() => {
   const root = document.documentElement;
   const dark = () => root.dataset.theme !== 'light';
   const setIcon = () => { $('#theme').innerHTML = I(dark() ? 'sun' : 'moon', 20); };
+  const saved = () => { try { return localStorage.getItem('theme'); } catch (e) { return null; } };
 
   $('#theme').onclick = () => {
     const next = dark() ? 'light' : 'dark';
@@ -14,5 +17,15 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
     setIcon();
   };
+
+  /* Follow the device setting while no choice has been saved */
+  const mq = window.matchMedia && matchMedia('(prefers-color-scheme: light)');
+  if (mq) mq.addEventListener('change', e => {
+    const s = saved();
+    if (s === 'light' || s === 'dark') return;
+    root.dataset.theme = e.matches ? 'light' : 'dark';
+    setIcon();
+  });
+
   setIcon();
 })();

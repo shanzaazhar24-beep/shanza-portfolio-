@@ -1,21 +1,28 @@
 /* ==========================================================================
    render.js — builds the content sections from data.js and wires the
-   contact/social links from config.js
+   contact/social links from config.js.
+   All content is inserted as text via h() (utils.js), never parsed as HTML.
    ========================================================================== */
 (() => {
   /* ---- Social + contact links ---- */
   const SOC = [['gh', 'github', 'GitHub'], ['in', 'linkedin', 'LinkedIn'], ['mail', 'email', 'Email']];
-  $('#soc').innerHTML = SOC.map(([i, k, n]) =>
-    `<a class="ib" data-cfg="${k}" href="#" aria-label="${n}">${I(i, 20)}</a>`).join('');
+  $('#soc').replaceChildren(...SOC.map(([i, k, n]) =>
+    h('a', { class: 'ib', 'data-cfg': k, href: '#', 'aria-label': n }, icon(i, 20))));
 
-  $('#cl').innerHTML = [['mail', 'email', 'Email'], ['wa', 'whatsapp', 'WhatsApp'], ['gh', 'github', 'GitHub'], ['in', 'linkedin', 'LinkedIn']]
-    .map(([i, k, n]) => `<a class="row" data-cfg="${k}" href="#"><span class="ico" style="margin:0">${I(i)}</span>${n}${k === 'email' ? ': ' + CFG.email : ''}</a>`).join('');
+  $('#cl').replaceChildren(...[['mail', 'email', 'Email'], ['wa', 'whatsapp', 'WhatsApp'], ['gh', 'github', 'GitHub'], ['in', 'linkedin', 'LinkedIn']]
+    .map(([i, k, n]) => h('a', { class: 'row', 'data-cfg': k, href: '#' },
+      h('span', { class: 'ico', style: { margin: '0' } }, icon(i)),
+      n + (k === 'email' ? ': ' + CFG.email : ''))));
 
   /* Every element with data-cfg="key" gets its URL from CFG[key] */
   $$('[data-cfg]').forEach(a => {
     const k = a.dataset.cfg, v = CFG[k];
-    if (v) {
-      a.href = k === 'email' ? 'mailto:' + v : k === 'whatsapp' ? 'https://wa.me/' + v : v;
+    const url = !v ? ''
+      : k === 'email' ? 'mailto:' + v
+      : k === 'whatsapp' ? 'https://wa.me/' + encodeURIComponent(String(v).replace(/\D/g, ''))
+      : safeUrl(v);
+    if (url) {
+      a.href = url;
       if (k !== 'email') { a.target = '_blank'; a.rel = 'noopener'; }
     } else {
       a.addEventListener('click', e => { e.preventDefault(); toast('This link has not been added yet.'); });
@@ -23,30 +30,37 @@
   });
 
   /* ---- About highlights ---- */
-  $('#hl').innerHTML = HL.map(([i, t]) => `<div class="c">${I(i, 20)}${t}</div>`).join('');
+  $('#hl').replaceChildren(...HL.map(([i, t]) => h('div', { class: 'c' }, icon(i, 20), t)));
 
   /* ---- Skills ---- */
-  $('#sk').innerHTML = SK.map(([t, l, x]) => `<div class="c"><h3>${t}</h3><div class="tg">${l.map(n =>
-    `<span class="${x ? 'l' : ''}">${COL[n] ? `<i class="lg" style="background:${COL[n]}">${n.replace(/[^A-Z]/g, '').slice(0, 2) || n[0]}</i>` : I('tick', 14)}${n}</span>`
-  ).join('')}</div></div>`).join('');
+  const badge = n => COL[n]
+    ? h('i', { class: 'lg', style: { background: COL[n] } }, n.replace(/[^A-Z]/g, '').slice(0, 2) || n[0])
+    : icon('tick', 14);
+  $('#sk').replaceChildren(...SK.map(([t, l, x]) => h('div', { class: 'c' },
+    h('h3', {}, t),
+    h('div', { class: 'tg' }, l.map(n => h('span', { class: x ? 'l' : '' }, badge(n), n))))));
 
   /* ---- Services ---- */
-  $('#sv').innerHTML = SV.map(([i, t, d]) => `<div class="c"><div class="ico">${I(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+  $('#sv').replaceChildren(...SV.map(([i, t, d]) => h('div', { class: 'c' },
+    h('div', { class: 'ico' }, icon(i)), h('h3', {}, t), h('p', {}, d))));
 
   /* ---- Process ---- */
-  $('#tl').innerHTML = PR.map(([t, d]) => `<div class="c"><h3>${t}</h3><p>${d}</p></div>`).join('');
+  $('#tl').replaceChildren(...PR.map(([t, d]) => h('div', { class: 'c' }, h('h3', {}, t), h('p', {}, d))));
 
   /* ---- Why me ---- */
-  $('#wy').innerHTML = WY.map(([i, t, d]) => `<div class="c"><div class="ico">${I(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+  $('#wy').replaceChildren(...WY.map(([i, t, d]) => h('div', { class: 'c' },
+    h('div', { class: 'ico' }, icon(i)), h('h3', {}, t), h('p', {}, d))));
 
   /* ---- FAQ ---- */
-  $('#fq').innerHTML = FQ.map(([q, a]) => `<details><summary>${q}${I('chev', 18)}</summary><p>${a}</p></details>`).join('');
+  $('#fq').replaceChildren(...FQ.map(([q, a]) => h('details', {},
+    h('summary', {}, q, icon('chev', 18)), h('p', {}, a))));
 
   /* ---- Testimonials (section stays hidden while TESTI is empty) ---- */
   if (TESTI.length) {
     $('#testimonials').hidden = false;
-    $('#ts').innerHTML = TESTI.map(t =>
-      `<figure class="c"><blockquote>“${t.q}”</blockquote><figcaption class="note"><b>${t.n}</b>${t.r ? ', ' + t.r : ''}</figcaption></figure>`).join('');
+    $('#ts').replaceChildren(...TESTI.map(t => h('figure', { class: 'c' },
+      h('blockquote', {}, `“${t.q}”`),
+      h('figcaption', { class: 'note' }, h('b', {}, t.n), t.r ? ', ' + t.r : ''))));
     revealObserver.observe($('#testimonials'));
   }
 })();

@@ -1,19 +1,29 @@
 /* ==========================================================================
    demos/booking.js — demo 3: hotel booking (illustrative prices, nothing saved)
+   Dates use the visitor's local calendar day, not UTC.
    ========================================================================== */
 (() => {
-  const t = new Date().toISOString().slice(0, 10);
-  $('#bi').min = t;
-  $('#bo').min = t;
+  const today = localISO();
   const R = { 'Standard Room': 8000, 'Deluxe Room': 12000, 'Family Suite': 18000 };   // PKR per night
-  const m = $('#bm');
+  const m = $('#bm'), bi = $('#bi'), bo = $('#bo');
 
-  $('#br').innerHTML = '<option value="">Select room…</option>' + Object.keys(R).map(k => `<option>${k}</option>`).join('');
+  bi.min = today;
+  bo.min = addDays(today, 1);
+  /* Check-out must be at least one night after check-in */
+  bi.addEventListener('change', () => {
+    bo.min = addDays(bi.value && bi.value >= today ? bi.value : today, 1);
+    if (bo.value && bo.value < bo.min) bo.value = '';
+  });
+
+  $('#br').replaceChildren(h('option', { value: '' }, 'Select room…'), ...Object.keys(R).map(k => h('option', {}, k)));
 
   $('#bk1').onclick = () => {
-    const i = $('#bi').value, o = $('#bo').value, r = $('#br').value, n = $('#bn').value.trim(), e = $('#be').value.trim();
-    const nt = (new Date(o) - new Date(i)) / 864e5;   // nights
-    if (!i || !o || !(nt > 0)) return m.textContent = 'Choose a check-out date after your check-in date.';
+    const i = bi.value, o = bo.value, r = $('#br').value, n = $('#bn').value.trim(), e = $('#be').value.trim();
+    $('#bsum').hidden = true;
+    if (!i || !o) return m.textContent = 'Choose your check-in and check-out dates.';
+    if (i < today) return m.textContent = 'Check-in can’t be in the past.';
+    const nt = daysBetween(i, o);   // nights
+    if (!(nt > 0)) return m.textContent = 'Choose a check-out date after your check-in date.';
     if (!r) return m.textContent = 'Please select a room.';
     if (n.length < 2 || !okE(e)) return m.textContent = 'Enter your name and a valid email.';
     m.textContent = '';

@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/sections.css">
-<!-- Apply the saved theme before the page paints (prevents a flash of the wrong theme) -->
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<!-- Apply the theme before the page paints (no flash): saved choice first, otherwise the device's light/dark setting -->
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script>
 <!-- Scripts run in this order after the HTML is parsed (defer) -->
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/data.js" defer></script>
@@ -38,7 +38,7 @@
 <a href="#home" class="logo" aria-label="Shanza home">Shanza<span>.</span></a>
 <nav aria-label="Main"><ul id="menu">
 <li><a href="#home" data-s="home">Home</a></li><li><a href="#about" data-s="about">About</a></li><li><a href="#skills" data-s="skills">Skills</a></li><li><a href="#services" data-s="services">Services</a></li><li><a href="#projects" data-s="projects">Projects</a></li><li><a href="#contact" data-s="contact">Contact</a></li></ul></nav>
-<div class="r"><button class="ib" id="theme" aria-label="Toggle dark or light mode"></button><a href="#start" class="btn p sm hire">Hire Me</a><button class="ib" id="burger" aria-label="Open menu" aria-expanded="false"></button></div>
+<div class="r"><button class="ib" id="theme" aria-label="Toggle dark or light mode"></button><a href="#start" class="btn p sm hire">Hire Me</a><button class="ib" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"></button></div>
 </div></header>
 
 <main class="wrap">

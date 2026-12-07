@@ -37,7 +37,7 @@ const FQ=[['What types of websites do you develop?','Business websites, WordPres
 /* "Start a Project" form: project type options */
 const TYPES=['Business Website','WordPress Website','E-commerce Website','Management System','Custom Web Application','Custom Form','Multi-Step Form','Booking System','Quotation Calculator','Other'];
 
-/* Quotation demo: services {name: [base, per page]} and extras [name, price] (shown ×10 as PKR) */
+/* Quotation demo: services {name: [base, per page]} and extras [name, price], in units of PKR 10 (quote.js multiplies by 10) */
 const QS={'Business website':[300,40],'WordPress website':[250,35],'E-commerce website':[500,60],'Custom web application':[800,90]};
 const QX=[['Admin dashboard',250],['User login',150],['Multi-step form',120],['Booking feature',200]];
 

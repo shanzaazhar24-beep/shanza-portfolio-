@@ -13,3 +13,7 @@ node_modules/
 # Secrets — never commit
 .env
 .env.*
+
+# Test output
+test-results/
+playwright-report/
