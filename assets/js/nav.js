@@ -37,7 +37,12 @@
   /* Highlight the menu link of the section currently on screen */
   const links = $$('#menu a');
   const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle('act', a.dataset.s === e.target.id));
+    if (!e.isIntersecting) return;
+    links.forEach(a => {
+      const on = a.dataset.s === e.target.id;
+      a.classList.toggle('act', on);
+      on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+    });
   }), { rootMargin: '-45% 0px -50% 0px' });
   $$('main section').forEach(s => { if (links.some(a => a.dataset.s === s.id)) spy.observe(s); });
 

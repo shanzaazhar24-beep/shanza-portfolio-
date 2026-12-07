@@ -20,6 +20,9 @@
   --gp:#0284C7;               /* gradient start */
   --ga:#0D9488;               /* gradient end */
   --sh:0 8px 30px rgba(14,165,233,.12);
+  --err:#DC2626;              /* error text (4.5:1 on light backgrounds) */
+  --warn-t:#92400E;           /* "pending" badge text */
+  --ok-t:#166534;             /* "completed" badge text */
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -38,6 +41,9 @@
   --gp:#38BDF8;
   --ga:#2DD4BF;
   --sh:0 10px 40px rgba(0,0,0,.4);
+  --err:#F87171;
+  --warn-t:#FBBF24;
+  --ok-t:#4ADE80;
   color-scheme:dark;
 }
 
@@ -80,10 +86,36 @@ h2{font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.2;margin-bottom:8px}
 .grad{background:linear-gradient(90deg,var(--gp),var(--ga));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---- Scroll reveal ---- */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.rv.in{opacity:1;transform:none}
+/* Only hidden while JavaScript runs (html.js is set in <head>), so content is never invisible without JS */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
 
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none}
+  .js .rv{opacity:1;transform:none}
 }
+
+/* ---- Accessibility helpers ---- */
+/* Visible only to screen readers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* "Skip to main content" — appears when focused with the keyboard */
+.skip{position:fixed;left:12px;top:-100px;z-index:100;padding:10px 16px;border-radius:10px;background:var(--solid);color:var(--text);border:2px solid var(--a);font-weight:600}
+.skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
+main:focus{outline:none}
+
+/* ---- Spacing utilities (replace inline style="" attributes so a strict
+   Content-Security-Policy can be used; !important matches inline priority) ---- */
+.w-760{max-width:760px!important}
+.w-780{max-width:780px!important}
+.gap-col{gap:0 18px!important}
+.text-lg{font-size:.95rem!important}
+.mb-8{margin-bottom:8px!important}
+.mt-12{margin-top:12px!important}
+.mt-14{margin-top:14px!important}
+.mt-18{margin-top:18px!important}
+.mt-20{margin-top:20px!important}
+.m-0{margin:0!important}
+.mb-12{margin:0 0 12px!important}
+.my-14{margin:14px 0!important}
+.h-70{min-height:70px!important}
+

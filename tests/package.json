@@ -3,9 +3,11 @@
   "private": true,
   "description": "Browser regression tests for the portfolio (kept separate from the site, which has no build step)",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "images": "node tools/generate-images.js"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.63.0"
   }
 }

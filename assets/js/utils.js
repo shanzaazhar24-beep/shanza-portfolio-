@@ -15,6 +15,31 @@ function toast(m) {
   t._t = setTimeout(() => t.classList.remove('s'), 3200);
 }
 
+/* ---- Form validation feedback ------------------------------------------
+   showError(errEl, message, field): shows the message, marks the field
+   aria-invalid, links it to the message and moves focus to it.
+   showError(errEl, '') clears the message and every invalid mark nearby. */
+function showError(errEl, msg, field) {
+  const scope = errEl.closest('form, .c') || document;
+  scope.querySelectorAll('[aria-invalid="true"]').forEach(f => {
+    f.removeAttribute('aria-invalid');
+    if (f.getAttribute('aria-describedby') === errEl.id) f.removeAttribute('aria-describedby');
+  });
+  errEl.textContent = msg || '';
+  if (msg && field) {
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', errEl.id);
+    const target = field.matches('input, select, textarea') ? field : field.querySelector('input, select, textarea');
+    if (target) target.focus();
+  }
+}
+
+/* Move focus to a form step's heading so screen readers announce "Step 2 of 5 · …" */
+function focusStep(fieldset) {
+  const legend = fieldset && fieldset.querySelector('legend');
+  if (legend) legend.focus({ preventScroll: true });
+}
+
 /* Basic email format check */
 const okE = x => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
 

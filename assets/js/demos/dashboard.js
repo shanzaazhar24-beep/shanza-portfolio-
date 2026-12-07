@@ -11,7 +11,7 @@
   /* Bar chart: inquiries per project type */
   const ty = [...new Set(DB.map(r => r[2]))], cn = ty.map(t => DB.filter(r => r[2] === t).length), mx = Math.max(...cn);
   $('#ab').replaceChildren(...ty.map((t, i) => h('div', { title: `${t}: ${cn[i]}` },
-    h('i', { style: { height: `${cn[i] / mx * 80}%` } }), t.split(' ')[0])));
+    h('i', { style: { height: `${cn[i] / mx * 80}%` } }), t.split(' ')[0], h('span', { class: 'sr-only' }, `: ${cn[i]}`))));
 
   /* Table with search + status filter */
   const STATUS = ['new', 'pending', 'completed'];

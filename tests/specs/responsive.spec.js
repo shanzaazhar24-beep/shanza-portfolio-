@@ -65,6 +65,9 @@ for (const theme of ['dark', 'light']) {
       await fillInquiry(page);
       await expect(page.locator('#pf .nav2 .btn:visible')).toHaveCount(2);   // Previous + Submit
       await expectNoOverflow(page, 'inquiry review');
+      await page.click('#sb');   // "not connected" message with the email fallback link
+      await expect(page.locator('#err a[href^="mailto:"]')).toBeVisible();
+      await expectNoOverflow(page, 'inquiry fallback message');
 
       /* Demo 1: review + done */
       await page.fill('#a1n', 'Demo User');

@@ -20,13 +20,14 @@
   $('#bk1').onclick = () => {
     const i = bi.value, o = bo.value, r = $('#br').value, n = $('#bn').value.trim(), e = $('#be').value.trim();
     $('#bsum').hidden = true;
-    if (!i || !o) return m.textContent = 'Choose your check-in and check-out dates.';
-    if (i < today) return m.textContent = 'Check-in can’t be in the past.';
+    const fail = (msg, field) => showError(m, msg, field);
+    if (!i || !o) return fail('Choose your check-in and check-out dates.', i ? bo : bi);
+    if (i < today) return fail('Check-in can’t be in the past.', bi);
     const nt = daysBetween(i, o);   // nights
-    if (!(nt > 0)) return m.textContent = 'Choose a check-out date after your check-in date.';
-    if (!r) return m.textContent = 'Please select a room.';
-    if (n.length < 2 || !okE(e)) return m.textContent = 'Enter your name and a valid email.';
-    m.textContent = '';
+    if (!(nt > 0)) return fail('Choose a check-out date after your check-in date.', bo);
+    if (!r) return fail('Please select a room.', $('#br'));
+    if (n.length < 2 || !okE(e)) return fail('Enter your name and a valid email.', n.length < 2 ? $('#bn') : $('#be'));
+    showError(m, '');
     rows($('#bs'), [
       ['Room', r],
       ['Dates', i + ' to ' + o + ' (' + nt + ' night' + (nt > 1 ? 's' : '') + ')'],
@@ -35,10 +36,12 @@
       ['Demo total', 'PKR ' + (R[r] * nt).toLocaleString('en-US')]
     ]);
     $('#bsum').hidden = false;
+    $('#bk2').focus({ preventScroll: true });
   };
 
   $('#bk2').onclick = () => {
     $('#bsum').hidden = true;
+    $('#bk1').focus({ preventScroll: true });   // keep keyboard focus inside the demo
     toast('Demo booking confirmed. Nothing was saved or sent.');
   };
 })();

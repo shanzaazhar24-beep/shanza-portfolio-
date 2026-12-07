@@ -303,7 +303,9 @@ test.describe('Links, theme toggle, back to top', () => {
   test('email links use the configured address; unset links show a message', async ({ page }) => {
     await expect(page.locator('#soc a[data-cfg="email"]')).toHaveAttribute('href', /^mailto:.+@.+/);
     await expect(page.locator('#cl a[data-cfg="email"]')).toHaveAttribute('href', /^mailto:.+@.+/);
-    await page.locator('#soc a[data-cfg="github"]').click();
+    const gh = page.locator('#soc a[data-cfg="github"]');
+    await expect(gh).toHaveAttribute('aria-disabled', 'true');   // announced as unavailable
+    await gh.click({ force: true });
     await expect(page.locator('#toast')).toHaveText('This link has not been added yet.');
     await expect(page).toHaveURL(/\/$/);
   });

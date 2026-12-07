@@ -25,6 +25,7 @@
       a.href = url;
       if (k !== 'email') { a.target = '_blank'; a.rel = 'noopener'; }
     } else {
+      a.setAttribute('aria-disabled', 'true');   // announced as unavailable
       a.addEventListener('click', e => { e.preventDefault(); toast('This link has not been added yet.'); });
     }
   });
@@ -33,8 +34,18 @@
   $('#hl').replaceChildren(...HL.map(([i, t]) => h('div', { class: 'c' }, icon(i, 20), t)));
 
   /* ---- Skills ---- */
+  /* Logo badges are decorative (the skill name follows). The initials use white
+     or navy — whichever contrasts more with the brand colour (WCAG AA 4.5:1). */
+  const lum = hex => {
+    const c = hex.replace('#', '');
+    const f = c.length === 3 ? c.split('').map(x => x + x) : c.match(/../g);
+    const [r, g, b] = f.map(x => { const v = parseInt(x, 16) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+    return .2126 * r + .7152 * g + .0722 * b;
+  };
+  const NAVY = 0.0086;   // luminance of #0F172A
+  const ink = bg => { const L = lum(bg); return 1.05 / (L + .05) >= (L + .05) / (NAVY + .05) ? '#fff' : '#0F172A'; };
   const badge = n => COL[n]
-    ? h('i', { class: 'lg', style: { background: COL[n] } }, n.replace(/[^A-Z]/g, '').slice(0, 2) || n[0])
+    ? h('i', { class: 'lg', 'aria-hidden': 'true', style: { background: COL[n], color: ink(COL[n]) } }, n.replace(/[^A-Z]/g, '').slice(0, 2) || n[0])
     : icon('tick', 14);
   $('#sk').replaceChildren(...SK.map(([t, l, x]) => h('div', { class: 'c' },
     h('h3', {}, t),

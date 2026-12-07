@@ -321,7 +321,7 @@ test.describe('Bug 9: anchor links land below the sticky header', () => {
       await open(page);
       // instant scrolling, no animations: measure the final layout
       await page.addStyleTag({ content: 'html{scroll-behavior:auto!important} *{transition:none!important}' });
-      const ids = await page.locator('#menu a').evaluateAll(as => as.map(a => a.getAttribute('href').slice(1)));
+      const ids = await page.locator('#menu a[data-s]').evaluateAll(as => as.map(a => a.getAttribute('href').slice(1)));
       for (const id of ids) {
         if (width < 861) await page.click('#burger');
         await page.click(`#menu a[href="#${id}"]`);
@@ -341,7 +341,7 @@ test.describe('Bug 9: anchor links land below the sticky header', () => {
 test('Bug 9: with the real reveal animation, headings end up below the header', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  const ids = await page.locator('#menu a').evaluateAll(as => as.map(a => a.getAttribute('href').slice(1)));
+  const ids = await page.locator('#menu a[data-s]').evaluateAll(as => as.map(a => a.getAttribute('href').slice(1)));
   for (const id of ids) {
     await page.click(`#menu a[href="#${id}"]`);
     await page.waitForTimeout(1500);   // smooth scroll + 0.6s fade-in

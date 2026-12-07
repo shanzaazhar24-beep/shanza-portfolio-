@@ -29,20 +29,20 @@
       h('div', { class: 'pa' },
         btn(p.live, 'Live Demo', 'p'),
         btn(p.gh, 'GitHub', 'g'),
-        h('button', { class: 'btn g sm', 'data-i': i }, 'View Details'))));
+        h('button', { type: 'button', class: 'btn g sm', 'data-i': i, 'aria-label': `View details: ${p.t}` }, 'View Details'))));
 
   function draw(cat) {
-    $('#pj').replaceChildren(...PJ.map((p, i) => ({ p, i }))
-      .filter(({ p }) => cat === 'All Projects' || p.c.includes(cat))
-      .map(({ p, i }) => card(p, i)));
+    const list = PJ.map((p, i) => ({ p, i })).filter(({ p }) => cat === 'All Projects' || p.c.includes(cat));
+    $('#pj').replaceChildren(...list.map(({ p, i }) => card(p, i)));
+    $('#pjn').textContent = `Showing ${list.length} project${list.length === 1 ? '' : 's'}`;   // announced to screen readers
   }
 
   /* Category filter */
-  $('#fl').replaceChildren(...CATS.map((c, i) => h('button', { class: i ? '' : 'on', 'data-c': c }, c)));
+  $('#fl').replaceChildren(...CATS.map((c, i) => h('button', { type: 'button', class: i ? '' : 'on', 'data-c': c, 'aria-pressed': String(!i) }, c)));
   $('#fl').onclick = e => {
     const b = e.target.closest('button');
     if (!b) return;
-    $$('#fl button').forEach(x => x.classList.toggle('on', x === b));
+    $$('#fl button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
     draw(b.dataset.c);
   };
   draw('All Projects');

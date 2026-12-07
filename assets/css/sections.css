@@ -12,6 +12,10 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backdrop-
 .nav ul a:hover,.nav ul a.act{color:var(--pt);background:rgba(var(--pr),.1)}
 .nav .r{display:flex;align-items:center;gap:8px}
 #burger{display:none}
+.nav .m-only{display:none}   /* Hire Me inside the mobile menu */
+
+/* Shown only when JavaScript is off */
+.nojs{margin:16px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px}
 
 /* ---- Hero ---- */
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 0 60px}
@@ -27,6 +31,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backdrop-
 .pf .av{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,rgba(var(--pr),.14),rgba(var(--ar),.14));color:var(--pt);display:flex;align-items:center;justify-content:center;border:2px dashed var(--line)}
 .pf b{display:block;font-size:1.2rem}
 .pf small{color:var(--muted);font-size:.85rem}
+.pf .photo{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;margin:0 auto 18px}
 
 /* ---- About ---- */
 .about p{color:var(--muted);margin-bottom:14px}
@@ -49,12 +54,16 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backdrop-
 .kf li::before{content:"✓ ";color:var(--pt);font-weight:700}
 .pa{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 
+/* ---- Demos: quotation calculator ---- */
+.q-total{margin-top:20px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px}
+.q-sum{max-width:340px;text-align:right}
+
 /* ---- Demos: admin dashboard ---- */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
 .stats .c{padding:16px}
 .stats b{font-size:1.7rem;display:block}
 .stats small{color:var(--muted)}
-.bars{display:flex;align-items:flex-end;gap:12px;height:120px;margin:10px 0 20px;overflow-x:auto}   /* on narrow phones the chart scrolls inside its card, like the table */
+.bars{display:flex;align-items:flex-end;gap:12px;height:120px;margin:10px 0 20px;overflow-x:auto;position:relative}   /* on narrow phones the chart scrolls inside its card, like the table */
 .bars div{flex:1;text-align:center;font-size:.7rem;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .bars i{display:block;background:linear-gradient(180deg,var(--a),var(--p));border-radius:8px 8px 0 0;margin-bottom:4px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -65,8 +74,8 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600}
 .st{padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;text-transform:capitalize}   /* status badge */
 .st.new{background:rgba(var(--ar),.15);color:var(--at)}
-.st.pending{background:rgba(245,158,11,.15);color:#d97706}
-.st.completed{background:rgba(34,197,94,.15);color:#16a34a}
+.st.pending{background:rgba(245,158,11,.15);color:var(--warn-t)}
+.st.completed{background:rgba(34,197,94,.15);color:var(--ok-t)}
 
 /* ---- Process timeline ---- */
 .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
@@ -86,6 +95,10 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:20px}
 .fn a:hover{color:var(--pt)}
 .cp{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.84rem;color:var(--muted)}
 
+/* ---- 404 page ---- */
+.nf{min-height:60vh;display:flex;flex-direction:column;justify-content:center}
+.nf h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;margin:12px 0 10px}
+
 /* ==========================================================================
    Responsive — tablets and phones
    ========================================================================== */
@@ -96,6 +109,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:20px}
   #burger{display:inline-flex}
   .nav ul{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--solid);padding:12px 20px;border-bottom:1px solid var(--line);display:none}
   .nav ul.open{display:flex}
+  .nav .m-only{display:block;padding-top:6px}
+  .nav .m-only a,.nav .m-only a:hover{display:inline-flex;color:#0F172A;background:linear-gradient(90deg,var(--p),var(--a))}
   .hire{display:none}
 }
 

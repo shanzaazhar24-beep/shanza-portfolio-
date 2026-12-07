@@ -1,0 +1,5 @@
+# Allow all search engines.
+# After deployment, add the sitemap line with your live address, e.g.:
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+User-agent: *
+Allow: /

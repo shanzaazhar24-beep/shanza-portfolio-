@@ -8,7 +8,11 @@
 (() => {
   const root = document.documentElement;
   const dark = () => root.dataset.theme !== 'light';
-  const setIcon = () => { $('#theme').innerHTML = I(dark() ? 'sun' : 'moon', 20); };
+  /* Icon shows the mode you switch TO; the label says so for screen readers */
+  const setIcon = () => {
+    $('#theme').innerHTML = I(dark() ? 'sun' : 'moon', 20);
+    $('#theme').setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode');
+  };
   const saved = () => { try { return localStorage.getItem('theme'); } catch (e) { return null; } };
 
   $('#theme').onclick = () => {

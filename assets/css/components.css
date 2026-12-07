@@ -48,7 +48,7 @@ dialog p,dialog li{color:var(--muted);font-size:.93rem}
 dialog ul{padding-left:18px}
 
 /* ---- Forms ---- */
-.fm label,.dm label,.dp label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 6px}
+.fm label,.dm label,.dp label,.lbl{display:block;font-size:.85rem;font-weight:600;margin:14px 0 6px}
 input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
 textarea{min-height:100px;resize:vertical}
 fieldset{border:0}
@@ -58,7 +58,9 @@ fieldset{border:0}
 .pg{display:flex;list-style:none;gap:6px;margin-bottom:8px}             /* step progress bar */
 .pg li{flex:1;height:6px;border-radius:6px;background:var(--line)}
 .pg li.on{background:linear-gradient(90deg,var(--p),var(--a))}
-.err{color:#ef4444;font-size:.88rem;min-height:1.4em;margin-top:12px}
+.err{color:var(--err);font-size:.88rem;min-height:1.4em;margin-top:12px}
+.err a{text-decoration:underline}
+[aria-invalid="true"]{border-color:var(--err)}
 .nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px}  /* Previous / Next row */
 .sum{display:grid;gap:8px;font-size:.92rem}                                 /* review summary rows */
 .sum div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
