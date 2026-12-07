@@ -1,0 +1,79 @@
+/* ==========================================================================
+   components.css — reusable UI pieces: buttons, cards, tags, forms,
+   dialog, accordion, toast
+   ========================================================================== */
+
+/* ---- Icon button ---- */
+.ib{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);transition:.2s}
+.ib:hover{border-color:var(--p);color:var(--pt)}
+
+/* ---- Buttons ---- */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .2s;border:1.5px solid transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:linear-gradient(90deg,var(--p),var(--a));color:#0F172A;box-shadow:0 8px 22px rgba(var(--pr),.3)}   /* primary */
+.btn.g{border-color:var(--p);color:var(--pt)}                                                                       /* ghost */
+.btn.sm{padding:8px 16px;font-size:.85rem;border-radius:10px}
+.btn[disabled],.btn.off{opacity:.55}
+.btn.p:hover{box-shadow:0 12px 30px rgba(var(--pr),.45)}
+.btn.g:hover{background:rgba(var(--pr),.12)}
+
+/* ---- Badge ---- */
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+
+/* ---- Card ---- */
+.c{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.07);padding:24px;transition:transform .25s,border-color .25s}
+.c:hover{transform:translateY(-4px);border-color:var(--p);box-shadow:0 14px 44px rgba(var(--pr),.28),inset 0 1px 0 rgba(255,255,255,.1)}
+.c h3{font-size:1.05rem;margin-bottom:6px}
+.c p{color:var(--muted);font-size:.93rem}
+.ico{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,rgba(var(--pr),.16),rgba(var(--ar),.16));color:var(--pt);display:flex;align-items:center;justify-content:center;margin-bottom:14px;border:1px solid var(--line)}
+
+/* ---- Tags / tech logos ---- */
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);font-size:.85rem;background:var(--solid)}
+.tg span.l{border-style:dashed;color:var(--muted)}   /* "currently learning" */
+.lg{width:22px;height:22px;border-radius:6px;color:#fff;font-size:.62rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+
+/* ---- Pill filters / tabs ---- */
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.fl button{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.85rem;font-weight:600;transition:.2s}
+.fl button.on,.fl button:hover{background:linear-gradient(90deg,var(--p),var(--a));color:#0F172A;border-color:transparent}
+
+/* ---- Dialog (project details) ---- */
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--solid);color:var(--text);max-width:560px;width:calc(100% - 32px);padding:28px;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(15,23,42,.6);backdrop-filter:blur(4px)}
+dialog h3{font-size:1.4rem;margin-bottom:4px}
+dialog h4{margin:16px 0 4px;color:var(--pt);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+dialog p,dialog li{color:var(--muted);font-size:.93rem}
+dialog ul{padding-left:18px}
+
+/* ---- Forms ---- */
+.fm label,.dm label,.dp label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+textarea{min-height:100px;resize:vertical}
+fieldset{border:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opts label{display:flex;gap:10px;align-items:center;margin:0;padding:12px;border:1px solid var(--line);border-radius:12px;font-weight:500;cursor:pointer;background:var(--bg)}
+.opts input{width:auto}
+.pg{display:flex;list-style:none;gap:6px;margin-bottom:8px}             /* step progress bar */
+.pg li{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.pg li.on{background:linear-gradient(90deg,var(--p),var(--a))}
+.err{color:#ef4444;font-size:.88rem;min-height:1.4em;margin-top:12px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px}  /* Previous / Next row */
+.sum{display:grid;gap:8px;font-size:.92rem}                                 /* review summary rows */
+.sum div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+.sum b{flex-shrink:0}
+.sum span{color:var(--muted);text-align:right;overflow-wrap:anywhere}
+.note{font-size:.8rem;color:var(--muted);margin-top:10px}
+.tot{font-size:2rem;font-weight:800}
+
+/* ---- Accordion (FAQ) ---- */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+details[open] summary svg{transform:rotate(180deg)}
+details p{color:var(--muted);margin-top:10px;font-size:.93rem}
+
+/* ---- Toast ---- */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:12px;font-size:.9rem;transition:.3s;z-index:90;max-width:90%}
+#toast.s{transform:translateX(-50%)}

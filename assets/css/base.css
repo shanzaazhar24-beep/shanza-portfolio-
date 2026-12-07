@@ -1,0 +1,86 @@
+/* ==========================================================================
+   base.css — design tokens, reset, typography, layout helpers
+   Load order: base.css → components.css → sections.css
+   ========================================================================== */
+
+/* ---- Design tokens (light theme) ---- */
+:root{
+  --pr:14,165,233;            /* primary as RGB, for rgba() */
+  --ar:20,184,166;            /* accent as RGB, for rgba() */
+  --bg:#F8FAFC;
+  --card:rgba(255,255,255,.78);
+  --solid:#fff;
+  --text:#0F172A;
+  --muted:#475569;
+  --line:rgba(14,165,233,.22);
+  --p:#0EA5E9;                /* primary (sky) */
+  --a:#14B8A6;                /* accent (teal) */
+  --pt:#0369A1;               /* primary text */
+  --at:#0F766E;               /* accent text */
+  --gp:#0284C7;               /* gradient start */
+  --ga:#0D9488;               /* gradient end */
+  --sh:0 8px 30px rgba(14,165,233,.12);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* ---- Design tokens (dark theme) ---- */
+:root[data-theme="dark"]{
+  --bg:#0F172A;
+  --card:rgba(30,41,59,.62);
+  --solid:#1E293B;
+  --text:#F1F5F9;
+  --muted:#94A3B8;
+  --line:rgba(56,189,248,.22);
+  --pt:#38BDF8;
+  --at:#2DD4BF;
+  --gp:#38BDF8;
+  --ga:#2DD4BF;
+  --sh:0 10px 40px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+
+/* ---- Reset ---- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  font-family:'Plus Jakarta Sans','Segoe UI',system-ui,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+  background-image:radial-gradient(60% 40% at 85% 0%,rgba(var(--ar),.12),transparent),radial-gradient(50% 40% at 0% 10%,rgba(var(--pr),.14),transparent);
+  background-repeat:no-repeat;
+}
+:root[data-theme="dark"] body{
+  background-image:radial-gradient(60% 45% at 85% 0%,rgba(20,184,166,.20),transparent),radial-gradient(55% 45% at 0% 8%,rgba(14,165,233,.22),transparent);
+}
+/* Blurred strip behind the phone notch / status bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;backdrop-filter:blur(14px);background:var(--card)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px;border-radius:6px}
+
+/* ---- Layout ---- */
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+
+/* ---- Typography ---- */
+h1,h2{letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.2;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:34px;max-width:620px}
+.eyebrow{color:var(--pt);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--p),var(--a))}
+.grad{background:linear-gradient(90deg,var(--gp),var(--ga));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---- Scroll reveal ---- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}

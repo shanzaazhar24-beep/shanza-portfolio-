@@ -1,0 +1,99 @@
+/* ==========================================================================
+   sections.css — page sections in page order, then responsive rules
+   ========================================================================== */
+
+/* ---- Header / navigation ---- */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backdrop-filter:blur(14px);background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.logo{font-weight:800;font-size:1.35rem}
+.logo span{color:var(--at)}
+.nav ul{display:flex;gap:6px;list-style:none}
+.nav ul a{padding:8px 12px;border-radius:999px;font-size:.92rem;font-weight:500;color:var(--muted);transition:.2s}
+.nav ul a:hover,.nav ul a.act{color:var(--pt);background:rgba(var(--pr),.1)}
+.nav .r{display:flex;align-items:center;gap:8px}
+#burger{display:none}
+
+/* ---- Hero ---- */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 0 60px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;margin:18px 0 12px}
+.hero .tag{font-size:1.15rem;font-weight:600;margin-bottom:12px}
+.hero p.d{color:var(--muted);max-width:520px;margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.soc{display:flex;gap:10px}
+/* Profile card */
+.vis{position:relative;max-width:360px;margin:0 auto}
+.pf{max-width:340px;margin:0 auto;padding:12px;border-radius:28px;background:linear-gradient(135deg,var(--p),var(--a));box-shadow:0 24px 70px rgba(var(--pr),.35)}
+.pf .in{background:var(--solid);border-radius:18px;padding:36px 24px;text-align:center}
+.pf .av{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,rgba(var(--pr),.14),rgba(var(--ar),.14));color:var(--pt);display:flex;align-items:center;justify-content:center;border:2px dashed var(--line)}
+.pf b{display:block;font-size:1.2rem}
+.pf small{color:var(--muted);font-size:.85rem}
+
+/* ---- About ---- */
+.about p{color:var(--muted);margin-bottom:14px}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hl .c{padding:16px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:.88rem}
+.hl .c svg{color:var(--pt);flex-shrink:0}
+
+/* ---- Skills ---- */
+.sk h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--pt);margin-bottom:12px}
+
+/* ---- Projects ---- */
+.pc{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.pc.f{grid-column:span 2}   /* featured project spans two columns */
+.shot{height:150px;background:linear-gradient(135deg,rgba(var(--pr),.25),rgba(var(--ar),.25));display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--pt);gap:6px;font-size:.78rem;font-weight:600}
+.pb{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cat{font-size:.74rem;font-weight:700;color:var(--at);text-transform:uppercase;letter-spacing:.06em}
+.star{font-size:.7rem;background:linear-gradient(90deg,var(--p),var(--a));color:#0F172A;padding:2px 10px;border-radius:999px;margin-left:6px;text-transform:none;letter-spacing:0}
+.kf{list-style:none;font-size:.85rem;color:var(--muted)}
+.kf li::before{content:"✓ ";color:var(--pt);font-weight:700}
+.pa{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+
+/* ---- Demos: admin dashboard ---- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.stats .c{padding:16px}
+.stats b{font-size:1.7rem;display:block}
+.stats small{color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:12px;height:120px;margin:10px 0 20px}
+.bars div{flex:1;text-align:center;font-size:.7rem;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:linear-gradient(180deg,var(--a),var(--p));border-radius:8px 8px 0 0;margin-bottom:4px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools>*{flex:1;min-width:150px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+.st{padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;text-transform:capitalize}   /* status badge */
+.st.new{background:rgba(var(--ar),.15);color:var(--at)}
+.st.pending{background:rgba(245,158,11,.15);color:#d97706}
+.st.completed{background:rgba(34,197,94,.15);color:#16a34a}
+
+/* ---- Process timeline ---- */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.tl .c{position:relative;padding-top:44px}
+.tl .c::before{counter-increment:s;content:"0" counter(s);position:absolute;top:14px;left:24px;font-weight:800;font-size:1.3rem;background:linear-gradient(90deg,var(--gp),var(--ga));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---- Contact ---- */
+.ct{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
+.ct a.row{display:flex;gap:12px;align-items:center;margin-bottom:14px;color:var(--muted)}
+.ct a.row:hover{color:var(--pt)}
+
+/* ---- Footer ---- */
+footer{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:20px}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+.ft p{color:var(--muted);font-size:.9rem;max-width:340px;margin-top:8px}
+.fn{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.fn a:hover{color:var(--pt)}
+.cp{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.84rem;color:var(--muted)}
+
+/* ==========================================================================
+   Responsive — tablets and phones
+   ========================================================================== */
+@media(max-width:860px){
+  .hero,.g2,.ct{grid-template-columns:1fr}
+  .pc.f{grid-column:auto}
+  .vis{order:-1;max-width:260px}
+  #burger{display:inline-flex}
+  .nav ul{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--solid);padding:12px 20px;border-bottom:1px solid var(--line);display:none}
+  .nav ul.open{display:flex}
+  .hire{display:none}
+}

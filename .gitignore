@@ -1,0 +1,15 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & tooling
+node_modules/
+
+# Vercel
+.vercel/
+
+# Secrets — never commit
+.env
+.env.*
