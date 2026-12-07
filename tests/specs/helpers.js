@@ -11,11 +11,21 @@ function trackErrors(page) {
   return errors;
 }
 
+/* Add test-only CSS. The site's Content-Security-Policy blocks <style> tags, so this
+   uses a constructed stylesheet (CSSOM), which the policy allows. */
+async function addCSS(page, css) {
+  await page.evaluate(c => {
+    const s = new CSSStyleSheet();
+    s.replaceSync(c);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, s];
+  }, css);
+}
+
 /* Open the page with all reveal animations finished, so element positions are final */
 async function open(page, url = '/') {
   await page.goto(url);
   await page.evaluate(() => document.fonts.ready);   // web font loaded, so text heights are final
-  await page.addStyleTag({ content: '.rv{opacity:1!important;transform:none!important}' });
+  await addCSS(page, '.rv{opacity:1!important;transform:none!important}');
 }
 
 /* Elements that stick out past the edges of the viewport, and the page's scroll width.
@@ -59,4 +69,4 @@ async function fillInquiry(page, { date = '' } = {}) {
   await page.click('#nx');
 }
 
-module.exports = { trackErrors, open, overflow, expectNoOverflow, fillInquiry };
+module.exports = { addCSS, trackErrors, open, overflow, expectNoOverflow, fillInquiry };

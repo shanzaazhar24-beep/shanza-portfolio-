@@ -84,6 +84,12 @@
     + '?subject=' + encodeURIComponent('Project inquiry: ' + d.project_type + ' — ' + d.name)
     + '&body=' + encodeURIComponent(summary(d).map(([k, x]) => `${k}: ${x}`).join('\n'));
 
+  /* Swap the form for the thank-you message */
+  function done() {
+    $('#pf').hidden = true; $('#prog').hidden = true; $('#ok').hidden = false;
+    $('#ok h3').focus();
+  }
+
   $('#rv').onclick = e => { const b = e.target.closest('[data-e]'); if (b) go(+b.dataset.e); };
   $('#nx').onclick = next;
   $('#bk').onclick = () => go(st - 1);
@@ -94,6 +100,8 @@
     if (st < LAST) { next(); return; }
     const sb = $('#sb');
     for (let i = 0; i < LAST; i++) { const m = check(i); if (m) { go(i, false); showError(err, ...m); return; } }
+    /* Spam trap: people never see the hidden "hp" field, bots fill it in. Pretend it worked. */
+    if (v('hp')) { done(); return; }
     if (!isBackendReady()) {
       const link = h('a', { href: mailto(data()) }, 'send it from your email app');
       showError(err, '');
@@ -105,8 +113,7 @@
     sb.disabled = true; sb.textContent = 'Sending…'; showError(err, '');
     try {
       await submitInquiry(data());
-      $('#pf').hidden = true; $('#prog').hidden = true; $('#ok').hidden = false;
-      $('#ok h3').focus();
+      done();
     } catch (x) {
       showError(err, 'Sorry, your inquiry could not be sent. Please try again or email ' + CFG.email + '.');
     } finally {

@@ -1,6 +1,6 @@
 // Functional tests: validation and behaviour of every interactive part of the page.
 const { test, expect } = require('@playwright/test');
-const { trackErrors, open, fillInquiry } = require('./helpers');
+const { addCSS, trackErrors, open, fillInquiry } = require('./helpers');
 
 let errors;
 test.beforeEach(async ({ page }) => {
@@ -320,7 +320,7 @@ test.describe('Links, theme toggle, back to top', () => {
   });
 
   test('back to top returns to the top; footer shows the current year', async ({ page }) => {
-    await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
+    await addCSS(page, 'html{scroll-behavior:auto!important}');
     await page.locator('#top').scrollIntoViewIfNeeded();
     await page.click('#top');
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);

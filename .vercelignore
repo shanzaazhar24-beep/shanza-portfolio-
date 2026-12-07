@@ -1,0 +1,6 @@
+# Not part of the live site
+tests/
+supabase/
+docs/
+README.md
+.editorconfig

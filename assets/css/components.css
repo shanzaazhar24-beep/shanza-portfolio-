@@ -79,3 +79,6 @@ details p{color:var(--muted);margin-top:10px;font-size:.93rem}
 /* ---- Toast ---- */
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:12px;font-size:.9rem;transition:.3s;z-index:90;max-width:90%}
 #toast.s{transform:translateX(-50%)}
+
+/* ---- Spam trap field (hidden from people, not from bots) ---- */
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

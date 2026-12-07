@@ -2,13 +2,13 @@
 // plus keyboard and screen-reader behaviour that scanners can't check.
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
-const { open, fillInquiry } = require('./helpers');
+const { addCSS, open, fillInquiry } = require('./helpers');
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 async function scan(page, label) {
   // finish reveal animations and transitions so colours are final
-  await page.addStyleTag({ content: '*{transition:none!important;animation:none!important}' });
+  await addCSS(page, '*{transition:none!important;animation:none!important}');
   const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const found = r.violations.map(v => `${v.id} (${v.impact}): ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(' | ')}`);
   expect(found, `axe violations — ${label}`).toEqual([]);
@@ -134,7 +134,7 @@ test('theme button says which mode it switches to', async ({ page }) => {
 
 test('active menu link is marked aria-current', async ({ page }) => {
   await open(page);
-  await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
+  await addCSS(page, 'html{scroll-behavior:auto!important}');
   await page.click('#menu a[href="#projects"]');
   await expect(page.locator('#menu a[href="#projects"]')).toHaveAttribute('aria-current', 'location');
   await expect(page.locator('#menu a[aria-current]')).toHaveCount(1);

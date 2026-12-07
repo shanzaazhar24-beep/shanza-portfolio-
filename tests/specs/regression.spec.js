@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
-const { trackErrors, open, expectNoOverflow, fillInquiry } = require('./helpers');
+const { addCSS, trackErrors, open, expectNoOverflow, fillInquiry } = require('./helpers');
 
 /* ---------------------------------------------------------------------------
    Bug 1 — Previous / Next / Submit all visible at once
@@ -320,7 +320,7 @@ test.describe('Bug 9: anchor links land below the sticky header', () => {
       await page.setViewportSize({ width, height: 800 });
       await open(page);
       // instant scrolling, no animations: measure the final layout
-      await page.addStyleTag({ content: 'html{scroll-behavior:auto!important} *{transition:none!important}' });
+      await addCSS(page, 'html{scroll-behavior:auto!important} *{transition:none!important}');
       const ids = await page.locator('#menu a[data-s]').evaluateAll(as => as.map(a => a.getAttribute('href').slice(1)));
       for (const id of ids) {
         if (width < 861) await page.click('#burger');

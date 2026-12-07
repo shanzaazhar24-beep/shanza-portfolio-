@@ -1,0 +1,24 @@
+/* ==========================================================================
+   admin.css — extra layout for admin/index.html only (the portfolio page
+   does not load this file). Colours and components come from the shared CSS.
+   ========================================================================== */
+.adm{padding-top:48px;padding-bottom:80px}
+.adm h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:10px 0 28px}
+.adm .box{max-width:560px}
+.adm .box:hover{transform:none}
+.adm .box h2{font-size:1.3rem;margin-bottom:8px}
+.adm .box p{line-height:1.6}
+.adm code{font-size:.85em;padding:1px 6px;border-radius:6px;background:rgba(var(--pr),.12);color:var(--pt);overflow-wrap:anywhere}
+.adm .fm .btn{margin-top:6px}
+.adm .stats .c:hover{transform:none}
+.adm .tools .btn{flex:0 0 auto;min-width:0;justify-content:center}
+.adm .tbl{position:relative}   /* keeps the screen-reader-only "Details" heading inside the scroll box */
+.adm td select{width:auto;min-width:120px;padding:6px 10px;border-radius:10px;font-size:.85rem}
+.adm td:last-child{text-align:right}
+.adm table{min-width:720px}   /* on phones the table scrolls inside its box instead of squeezing */
+.adm td .sub{display:block;color:var(--muted);font-size:.8rem}
+.st.archived{background:rgba(148,163,184,.18);color:var(--muted)}
+.who{font-size:.85rem;color:var(--muted);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog .sum{margin-top:12px}
+@media(max-width:600px){.who{display:none}}
+.adm .pre{white-space:pre-wrap;overflow-wrap:anywhere}
