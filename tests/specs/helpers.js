@@ -1,5 +1,31 @@
 // Shared helpers for the specs
-const { expect } = require('@playwright/test');
+const base = require('@playwright/test');
+const { expect } = base;
+const fs = require('fs');
+const path = require('path');
+
+/* The tests never talk to the real Supabase project:
+   • every request to *.supabase.co is blocked unless a test mocks it
+   • config.js is served with the Supabase settings emptied ("not connected"),
+     so tests opt in with withConfig() and a mocked Supabase.
+   Routes added later in a test take priority over these. */
+const CONFIG_SRC = fs.readFileSync(path.join(__dirname, '..', '..', 'assets', 'js', 'config.js'), 'utf8');
+const configWith = values => CONFIG_SRC.replace(/};\s*$/, '};\nObject.assign(CFG, ' + JSON.stringify(values) + ');\n');
+const OFFLINE = { inquiryEndpoint: '', supabaseUrl: '', supabaseKey: '' };
+
+const test = base.test.extend({
+  page: async ({ page }, use) => {
+    await page.route(/^https:\/\/[^/]*\.supabase\.co\//, r => r.abort('blockedbyclient'));
+    await page.route('**/assets/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: configWith(OFFLINE) }));
+    await use(page);
+  }
+});
+
+/* Serve config.js with test values (on top of the "not connected" defaults) */
+async function withConfig(page, values) {
+  const body = configWith({ ...OFFLINE, ...values });
+  await page.route('**/assets/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body }));
+}
 
 /* Collect page errors and console errors (fonts that fail to load offline are ignored) */
 function trackErrors(page) {
@@ -69,4 +95,4 @@ async function fillInquiry(page, { date = '' } = {}) {
   await page.click('#nx');
 }
 
-module.exports = { addCSS, trackErrors, open, overflow, expectNoOverflow, fillInquiry };
+module.exports = { test, expect, withConfig, configWith, addCSS, trackErrors, open, overflow, expectNoOverflow, fillInquiry };

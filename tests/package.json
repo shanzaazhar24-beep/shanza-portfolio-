@@ -4,7 +4,8 @@
   "description": "Browser regression tests for the portfolio (kept separate from the site, which has no build step)",
   "scripts": {
     "test": "playwright test",
-    "images": "node tools/generate-images.js"
+    "images": "node tools/generate-images.js",
+    "check:supabase": "node tools/check-supabase.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

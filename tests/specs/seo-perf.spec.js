@@ -1,5 +1,5 @@
 // SEO and performance checks for the static site.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers');   // isolated from the real Supabase project
 const { trackErrors } = require('./helpers');
 
 test.describe('SEO', () => {

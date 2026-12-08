@@ -1,6 +1,6 @@
 // Accessibility: automated WCAG 2.2 AA scans (axe-core) in many UI states,
 // plus keyboard and screen-reader behaviour that scanners can't check.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers');   // isolated from the real Supabase project
 const AxeBuilder = require('@axe-core/playwright').default;
 const { addCSS, open, fillInquiry } = require('./helpers');
 

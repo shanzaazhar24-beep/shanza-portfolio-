@@ -3,9 +3,13 @@ Professional Full-Stack Web Developer Portfolio showcasing websites, web applica
 
 Plain HTML, CSS and JavaScript — no build step. Open `index.html` directly in a browser, or deploy the folder as-is to Vercel.
 
-The back end (Supabase database, Vercel function, admin dashboard) is prepared but **not connected**:
-until you add your own account details the site works fully, and the inquiry form offers a
-pre-filled email instead. Setup and deployment steps: **[docs/SETUP.md](docs/SETUP.md)**.
+**Back end:** connected to Supabase. The "Start a Project" form saves inquiries to the database
+using the publishable key, and `/admin` is the private dashboard (Supabase Auth plus an admin list).
+Vercel deployment and the optional `/api/inquiry` function are prepared but not deployed yet.
+Setup, deployment and checks: **[docs/SETUP.md](docs/SETUP.md)**. Live read-only check:
+`npm run check:supabase` in `tests/`.
+
+The automated tests never contact the real project: they block Supabase and use mocks.
 
 ## Folder structure
 
@@ -53,6 +57,7 @@ tests/                      Browser tests (separate from the site; nothing in th
 ├── specs/seo-perf.spec.js     Meta tags, icons, structured data, 404, no-JS, page weight
 ├── specs/backend.spec.js      CSP + headers, migration, API function, form back-end modes, admin (all mocked)
 ├── tools/generate-images.js   Rebuilds og-image and icons (npm run images)
+├── tools/check-supabase.js    Read-only check of the live Supabase project (npm run check:supabase)
 └── server.js                  Local stand-in for Vercel (vercel.json headers, clean URLs, /api functions)
 ```
 

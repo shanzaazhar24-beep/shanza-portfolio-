@@ -1,5 +1,5 @@
 // Functional tests: validation and behaviour of every interactive part of the page.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers');   // isolated from the real Supabase project
 const { addCSS, trackErrors, open, fillInquiry } = require('./helpers');
 
 let errors;

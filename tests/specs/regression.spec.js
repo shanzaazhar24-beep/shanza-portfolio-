@@ -1,6 +1,6 @@
 // Regression tests: each block proves one bug from the audit is fixed.
 // These assert the CORRECT behaviour, so they fail on the pre-Phase-2 code.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers');   // isolated from the real Supabase project
 const fs = require('fs');
 const path = require('path');
 const { addCSS, trackErrors, open, expectNoOverflow, fillInquiry } = require('./helpers');

@@ -1,6 +1,6 @@
 // Device matrix: every width × both themes. In each, walk through the interactive
 // states and check for horizontal overflow, console errors and the right layout.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers');   // isolated from the real Supabase project
 const { trackErrors, open, expectNoOverflow, fillInquiry } = require('./helpers');
 
 const WIDTHS = [

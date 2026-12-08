@@ -1,23 +1,16 @@
 // Phase 4: back-end readiness — nothing real is contacted. Supabase is mocked
 // with page.route / a stubbed fetch, and the Vercel function runs locally.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers');   // isolated from the real Supabase project
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { Readable } = require('stream');
 const AxeBuilder = require('@axe-core/playwright').default;
-const { trackErrors, open, fillInquiry } = require('./helpers');
+const { trackErrors, open, fillInquiry, withConfig } = require('./helpers');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const SB = 'https://demo-project.supabase.co';
 const KEY = 'sb_publishable_TESTONLY';
-
-/* Serve config.js with test values instead of the real (empty) ones */
-async function withConfig(page, values) {
-  const src = fs.readFileSync(path.join(ROOT, 'assets/js/config.js'), 'utf8');
-  const body = src.replace(/};\s*$/, '};\nObject.assign(CFG, ' + JSON.stringify(values) + ');\n');
-  await page.route('**/assets/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body }));
-}
 
 /* Record CSP violations from the moment the page starts */
 async function watchCSP(page) {
@@ -211,6 +204,67 @@ test.describe('Vercel function api/inquiry.js', () => {
     expect((await call()).status).toBe(502);
     global.fetch = async () => { throw new Error('offline'); };
     expect((await call()).status).toBe(502);
+  });
+});
+
+// ---------------------------------------------------------------------------
+test.describe('Shipped Supabase configuration', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'assets/js/config.js'), 'utf8');
+  const CFG = new Function(src + '; return CFG;')();
+
+  test('config.js points at the project with a publishable key, never a secret one', () => {
+    expect(CFG.supabaseUrl).toMatch(/^https:\/\/[a-z0-9]{20}\.supabase\.co$/);
+    expect(CFG.supabaseKey).toMatch(/^sb_publishable_[A-Za-z0-9_-]+$/);
+    expect(CFG.inquiryEndpoint).toBe('');   // direct mode until the Vercel function is deployed
+  });
+
+  test('no secret or service_role key anywhere in the site files', () => {
+    const files = [];
+    const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) { if (!['node_modules', '.git', 'tests', 'test-results'].includes(e.name)) walk(f); }
+      else if (/\.(js|html|json|md|txt|sql|webmanifest)$/.test(e.name)) files.push(f);
+    });
+    walk(ROOT);
+    for (const f of files) {
+      const t = fs.readFileSync(f, 'utf8');
+      expect(t, f).not.toMatch(/sb_secret_[A-Za-z0-9_-]{8,}/);
+      expect(t, f).not.toMatch(/eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\./);   // JWT (legacy anon/service_role keys)
+    }
+  });
+
+  test('the form sends to the configured project with only the publishable key (Supabase mocked)', async ({ page }) => {
+    const errors = trackErrors(page);
+    await watchCSP(page);
+    let req;
+    await withConfig(page, { supabaseUrl: CFG.supabaseUrl, supabaseKey: CFG.supabaseKey });
+    await page.route(CFG.supabaseUrl + '/rest/v1/inquiries', r => { req = r.request(); r.fulfill({ status: 201, body: '' }); });
+    await open(page);
+    await fillInquiry(page);
+    await page.click('#sb');
+    await expect(page.locator('#ok')).toBeVisible();
+    expect(req.headers().apikey).toBe(CFG.supabaseKey);
+    expect(req.headers().authorization).toBeUndefined();
+    expect(await page.evaluate(() => window.__csp)).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+
+  test('admin page with the shipped config shows the sign-in form', async ({ page }) => {
+    await withConfig(page, { supabaseUrl: CFG.supabaseUrl, supabaseKey: CFG.supabaseKey });
+    await page.goto('/admin');
+    await expect(page.locator('#v-login')).toBeVisible();
+    await expect(page.locator('#v-setup')).toBeHidden();
+  });
+
+  test('tests never reach the real project: unmocked Supabase requests are blocked', async ({ page }) => {
+    await withConfig(page, { supabaseUrl: CFG.supabaseUrl, supabaseKey: CFG.supabaseKey });
+    const failed = [];
+    page.on('requestfailed', r => failed.push(r.url()));
+    await open(page);
+    await fillInquiry(page);
+    await page.click('#sb');
+    await expect(page.locator('#err')).toContainText('could not be sent');
+    expect(failed.some(u => u.startsWith(CFG.supabaseUrl))).toBe(true);
   });
 });
 

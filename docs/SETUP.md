@@ -62,27 +62,35 @@ in `assets/js/config.js`. The *secret* key goes only into Vercel's environment v
 
 ## 4. Connect the page
 
-Edit `assets/js/config.js`, then commit:
+**Status: done.** `assets/js/config.js` holds the project URL and the publishable key, and
+`inquiryEndpoint` is empty. The form therefore saves straight to Supabase with the publishable key.
+Row Level Security lets visitors add inquiries and nothing else. The admin dashboard signs in with
+Supabase Auth.
 
-```js
-inquiryEndpoint: '/api/inquiry',          // form → Vercel function → Supabase (recommended)
-supabaseUrl: 'https://xxxx.supabase.co',  // used by the admin dashboard
-supabaseKey: 'sb_publishable_…'           // publishable key ONLY
-```
+**Later, after deploying on Vercel** (recommended, for server-side checks, the spam trap and a rate limit):
 
-The form then saves inquiries through `/api/inquiry`. The function checks every field again on the
-server, ignores spam-trap submissions, limits each visitor to 5 inquiries per 10 minutes, and only
-then saves the row with the secret key.
+1. With automatic API access for new tables disabled, give the Vercel function's role permission to
+   add inquiries. Run this once in the SQL Editor; it changes permissions only:
+   ```sql
+   grant usage on schema public to anon, authenticated, service_role;
+   grant insert (name, email, phone, company, project_type, description, features,
+                 existing_url, budget, completion_date, flexible_timeline)
+     on public.inquiries to service_role;
+   ```
+2. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in Vercel (step 3).
+3. In `config.js`, set `inquiryEndpoint: '/api/inquiry'` and commit.
 
-*Alternative:* leave `inquiryEndpoint` empty and the form inserts straight into Supabase with the
-publishable key. Row Level Security still blocks reading, but there is no server-side spam or rate check.
+Never put the secret key in `config.js` or any other file. Only the publishable key belongs there.
 
 ## 5. Check it works
 
-1. Submit a test inquiry on the live site. You should see "Thank you!".
-2. Open `https://YOUR-SITE/admin` and sign in. The inquiry should be listed. Change its status, then sign out.
-3. Optional: in a private window, try `https://YOUR-PROJECT.supabase.co/rest/v1/inquiries?select=*` with
-   the publishable key. It must return `[]`, because visitors cannot read inquiries.
+1. **Read-only health check.** From the `tests` folder, run `npm run check:supabase`. Using only the
+   publishable key, it confirms that visitors cannot read, change or delete inquiries or see the admin
+   list, that they can add one, and that the sign-in service answers. It saves nothing.
+2. Submit a test inquiry on the site. You should see "Thank you!".
+3. Open `/admin` and sign in with your admin login. The inquiry should be listed. Change its status, then sign out.
+4. If someone reads `https://YOUR-PROJECT.supabase.co/rest/v1/inquiries?select=*` with the publishable
+   key, they must get **permission denied (401)**, because visitors cannot read inquiries.
 
 ## 6. After you have a domain
 
