@@ -1,0 +1,121 @@
+/* ==========================================================================
+   base.css — design tokens, reset, typography, layout helpers
+   Load order: base.css → components.css → sections.css
+   ========================================================================== */
+
+/* ---- Design tokens (light theme) ---- */
+:root{
+  --pr:14,165,233;            /* primary as RGB, for rgba() */
+  --ar:20,184,166;            /* accent as RGB, for rgba() */
+  --bg:#F8FAFC;
+  --card:rgba(255,255,255,.78);
+  --solid:#fff;
+  --text:#0F172A;
+  --muted:#475569;
+  --line:rgba(14,165,233,.22);
+  --p:#0EA5E9;                /* primary (sky) */
+  --a:#14B8A6;                /* accent (teal) */
+  --pt:#0369A1;               /* primary text */
+  --at:#0F766E;               /* accent text */
+  --gp:#0284C7;               /* gradient start */
+  --ga:#0D9488;               /* gradient end */
+  --sh:0 8px 30px rgba(14,165,233,.12);
+  --err:#DC2626;              /* error text (4.5:1 on light backgrounds) */
+  --warn-t:#92400E;           /* "pending" badge text */
+  --ok-t:#166534;             /* "completed" badge text */
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* ---- Design tokens (dark theme) ---- */
+:root[data-theme="dark"]{
+  --bg:#0F172A;
+  --card:rgba(30,41,59,.62);
+  --solid:#1E293B;
+  --text:#F1F5F9;
+  --muted:#94A3B8;
+  --line:rgba(56,189,248,.22);
+  --pt:#38BDF8;
+  --at:#2DD4BF;
+  --gp:#38BDF8;
+  --ga:#2DD4BF;
+  --sh:0 10px 40px rgba(0,0,0,.4);
+  --err:#F87171;
+  --warn-t:#FBBF24;
+  --ok-t:#4ADE80;
+  color-scheme:dark;
+}
+
+/* ---- Reset ---- */
+*{box-sizing:border-box;margin:0;padding:0}
+/* The hidden attribute must always win, even over classes like .btn that set display */
+[hidden]{display:none!important}
+/* Anchor jumps stop below the 64px sticky header (+ phone notch) */
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{
+  font-family:'Plus Jakarta Sans','Segoe UI',system-ui,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+  background-image:radial-gradient(60% 40% at 85% 0%,rgba(var(--ar),.12),transparent),radial-gradient(50% 40% at 0% 10%,rgba(var(--pr),.14),transparent);
+  background-repeat:no-repeat;
+}
+:root[data-theme="dark"] body{
+  background-image:radial-gradient(60% 45% at 85% 0%,rgba(20,184,166,.20),transparent),radial-gradient(55% 45% at 0% 8%,rgba(14,165,233,.22),transparent);
+}
+/* Blurred strip behind the phone notch / status bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;backdrop-filter:blur(14px);background:var(--card)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px;border-radius:6px}
+
+/* ---- Layout ---- */
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+
+/* ---- Typography ---- */
+h1,h2{letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.2;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:34px;max-width:620px}
+.eyebrow{color:var(--pt);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--p),var(--a))}
+.grad{background:linear-gradient(90deg,var(--gp),var(--ga));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---- Scroll reveal ---- */
+/* Only hidden while JavaScript runs (html.js is set in <head>), so content is never invisible without JS */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+
+/* ---- Accessibility helpers ---- */
+/* Visible only to screen readers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* "Skip to main content" — appears when focused with the keyboard */
+.skip{position:fixed;left:12px;top:-100px;z-index:100;padding:10px 16px;border-radius:10px;background:var(--solid);color:var(--text);border:2px solid var(--a);font-weight:600}
+.skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
+main:focus{outline:none}
+
+/* ---- Spacing utilities (replace inline style="" attributes so a strict
+   Content-Security-Policy can be used; !important matches inline priority) ---- */
+.w-760{max-width:760px!important}
+.w-780{max-width:780px!important}
+.gap-col{gap:0 18px!important}
+.text-lg{font-size:.95rem!important}
+.mb-8{margin-bottom:8px!important}
+.mt-12{margin-top:12px!important}
+.mt-14{margin-top:14px!important}
+.mt-18{margin-top:18px!important}
+.mt-20{margin-top:20px!important}
+.m-0{margin:0!important}
+.mb-12{margin:0 0 12px!important}
+.my-14{margin:14px 0!important}
+.h-70{min-height:70px!important}
+

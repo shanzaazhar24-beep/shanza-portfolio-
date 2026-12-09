@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin · Inquiries | Shanza</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/sections.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+<!-- Same theme script as index.html: if it changes, update its hash in vercel.json (Content-Security-Policy) -->
+<script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t})()</script>
+<script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/icons.js" defer></script>
+<script src="../assets/js/utils.js" defer></script>
+<script src="../assets/js/api.js" defer></script>
+<script src="../assets/js/theme.js" defer></script>
+<script src="../assets/js/admin.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a href="../" class="logo" aria-label="Shanza. Back to the portfolio">Shanza<span>.</span></a>
+<div class="r"><span class="who" id="who"></span><button class="ib" id="theme" aria-label="Switch to light mode"></button><button type="button" class="btn g sm" id="out" hidden>Sign out</button></div>
+</div></header>
+
+<main class="wrap adm" id="main" tabindex="-1">
+<p class="eyebrow">Admin</p>
+<h1>Project inquiries</h1>
+<noscript><p class="note nojs">The admin dashboard needs JavaScript.</p></noscript>
+
+<!-- 1. Supabase details not added to assets/js/config.js yet -->
+<div class="c box" id="v-setup" hidden>
+<h2 tabindex="-1">Not connected yet</h2>
+<p>The dashboard reads inquiries from Supabase. Add <code>supabaseUrl</code> and <code>supabaseKey</code> (the public publishable key) in <code>assets/js/config.js</code>, then create your admin login. The steps are in <code>docs/SETUP.md</code>.</p>
+</div>
+
+<!-- 2. Sign in -->
+<form class="c box fm" id="v-login" novalidate hidden>
+<h2 tabindex="-1">Sign in</h2>
+<label for="le">Email</label><input id="le" type="email" autocomplete="username" required>
+<label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+<div class="err" id="lerr" role="alert"></div>
+<button type="submit" class="btn p" id="lsb">Sign in</button>
+</form>
+
+<!-- 3. Signed in, but not on the admin list -->
+<div class="c box" id="v-denied" hidden>
+<h2 tabindex="-1">No admin access</h2>
+<p>This account is signed in but is not on the admin list. Add its user ID to the <code>admin_users</code> table (see <code>docs/SETUP.md</code>), then sign in again.</p>
+</div>
+
+<!-- 4. Dashboard -->
+<div id="v-dash" hidden>
+<h2 class="sr-only" tabindex="-1">Dashboard</h2>
+<div class="stats" id="ds"></div>
+<div class="tools">
+<input id="dq" type="search" placeholder="Search name, email, company…" aria-label="Search inquiries">
+<select id="df" aria-label="Filter by status"><option value="">All statuses</option><option value="new">New</option><option value="pending">Pending</option><option value="completed">Completed</option><option value="archived">Archived</option></select>
+<button type="button" class="btn g sm" id="dr">Refresh</button>
+</div>
+<p class="sr-only" id="dn" aria-live="polite"></p>
+<div class="tbl" tabindex="0" role="region" aria-label="Inquiries"><table><thead><tr><th>Received</th><th>Name</th><th>Project type</th><th>Budget</th><th>Status</th><th><span class="sr-only">Details</span></th></tr></thead><tbody id="dt"></tbody></table></div>
+<div class="err" id="derr" role="alert"></div>
+</div>
+</main>
+
+<dialog id="md" aria-labelledby="mt"><div id="mb"></div><div class="mt-20"><button type="button" class="btn p sm" id="mc">Close</button></div></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

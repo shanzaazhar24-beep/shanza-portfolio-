@@ -5,148 +5,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shanza | Full-Stack Web Developer</title>
 <meta name="description" content="Shanza – Full-Stack Web Developer building responsive websites, WordPress sites, management systems and custom forms with Supabase, GitHub and Vercel.">
+<meta name="author" content="Shanza">
+<!-- Social sharing previews (WhatsApp, LinkedIn, Facebook, X).
+     After deployment: add <link rel="canonical"> and og:url with the live address,
+     and make og:image / twitter:image absolute (https://YOUR-DOMAIN/assets/img/og-image.png). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shanza">
 <meta property="og:title" content="Shanza | Full-Stack Web Developer">
 <meta property="og:description" content="Modern websites, custom web applications, management systems and interactive forms for growing businesses.">
-<meta name="theme-color" content="#0F172A">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230ea5e9'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shanza — Full-Stack Web Developer. Turning Ideas Into Powerful Digital Experiences.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shanza | Full-Stack Web Developer">
+<meta name="twitter:description" content="Modern websites, custom web applications, management systems and interactive forms for growing businesses.">
+<meta name="twitter:image" content="assets/img/og-image.png">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<!-- Fonts: open the connections early, then load the stylesheet -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<style>
-:root{--pr:14,165,233;--ar:20,184,166;--bg:#F8FAFC;--card:rgba(255,255,255,.78);--solid:#fff;--text:#0F172A;--muted:#475569;--line:rgba(14,165,233,.22);--p:#0EA5E9;--a:#14B8A6;--pt:#0369A1;--at:#0F766E;--gp:#0284C7;--ga:#0D9488;--sh:0 8px 30px rgba(14,165,233,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="dark"]{--bg:#0F172A;--card:rgba(30,41,59,.62);--solid:#1E293B;--text:#F1F5F9;--muted:#94A3B8;--line:rgba(56,189,248,.22);--pt:#38BDF8;--at:#2DD4BF;--gp:#38BDF8;--ga:#2DD4BF;--sh:0 10px 40px rgba(0,0,0,.4);color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);height:auto}
-body{font-family:'Plus Jakarta Sans','Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;background-image:radial-gradient(60% 40% at 85% 0%,rgba(var(--ar),.12),transparent),radial-gradient(50% 40% at 0% 10%,rgba(var(--pr),.14),transparent);background-repeat:no-repeat}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;backdrop-filter:blur(14px);background:var(--card)}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
-:focus-visible{outline:3px solid var(--a);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
-h2{font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.2;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:34px;max-width:620px}
-.eyebrow{color:var(--pt);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
-.grad{background:linear-gradient(90deg,var(--gp),var(--ga));-webkit-background-clip:text;background-clip:text;color:transparent}
-header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backdrop-filter:blur(14px);background:var(--card);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
-.logo{font-weight:800;font-size:1.35rem}.logo span{color:var(--at)}
-.nav ul{display:flex;gap:6px;list-style:none}
-.nav ul a{padding:8px 12px;border-radius:999px;font-size:.92rem;font-weight:500;color:var(--muted);transition:.2s}
-.nav ul a:hover,.nav ul a.act{color:var(--pt);background:rgba(var(--pr),.1)}
-.nav .r{display:flex;align-items:center;gap:8px}
-.ib{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);transition:.2s}
-.ib:hover{border-color:var(--p);color:var(--pt)}
-#burger{display:none}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .2s;border:1.5px solid transparent}
-.btn:hover{transform:translateY(-2px)}
-.btn.p{background:linear-gradient(90deg,var(--p),var(--a));color:#0F172A;box-shadow:0 8px 22px rgba(var(--pr),.3)}
-.btn.g{border-color:var(--p);color:var(--pt)}
-.btn.sm{padding:8px 16px;font-size:.85rem;border-radius:10px}
-.btn[disabled],.btn.off{opacity:.55}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 0 60px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.82rem;color:var(--muted)}
-.badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
-.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;margin:18px 0 12px}
-.hero .tag{font-size:1.15rem;font-weight:600;margin-bottom:12px}
-.hero p.d{color:var(--muted);max-width:520px;margin-bottom:26px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
-.soc{display:flex;gap:10px}
-.vis{position:relative;max-width:360px;margin:0 auto;aspect-ratio:1}
-.ph{position:absolute;inset:8% ;border-radius:32px;background:linear-gradient(135deg,var(--p),var(--a));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 24px 60px rgba(var(--pr),.35)}
-.ph b{font-size:5rem;line-height:1}.ph small{opacity:.85;font-size:.8rem;margin-top:8px}
-.chip{position:absolute;background:var(--solid);border:1px solid var(--line);box-shadow:var(--sh);padding:7px 14px;border-radius:12px;font-weight:700;font-size:.8rem;animation:fl 5s ease-in-out infinite}
-.chip:nth-of-type(2){top:2%;left:0}.chip:nth-of-type(3){top:12%;right:-2%;animation-delay:1s}.chip:nth-of-type(4){bottom:8%;left:-2%;animation-delay:2s}.chip:nth-of-type(5){bottom:0;right:4%;animation-delay:3s}
-.vis{aspect-ratio:auto}.pf{max-width:340px;margin:0 auto;padding:12px;border-radius:28px;background:linear-gradient(135deg,var(--p),var(--a));box-shadow:0 24px 60px rgba(var(--pr),.28)}.pf .in{background:var(--solid);border-radius:18px;padding:36px 24px;text-align:center}.pf .av{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,rgba(var(--pr),.14),rgba(var(--ar),.14));color:var(--pt);display:flex;align-items:center;justify-content:center;border:2px dashed var(--line)}.pf b{display:block;font-size:1.2rem}.pf small{color:var(--muted);font-size:.85rem}
-.c{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:24px;transition:transform .25s,border-color .25s}
-.c:hover{transform:translateY(-4px);border-color:var(--p)}
-.ico{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,rgba(var(--pr),.16),rgba(var(--ar),.16));color:var(--pt);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.c h3{font-size:1.05rem;margin-bottom:6px}.c p{color:var(--muted);font-size:.93rem}
-.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.about p{color:var(--muted);margin-bottom:14px}
-.hl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hl .c{padding:16px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:.88rem}.hl .c svg{color:var(--pt);flex-shrink:0}
-.sk h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--pt);margin-bottom:12px}
-.tg{display:flex;flex-wrap:wrap;gap:8px}
-.tg span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);font-size:.85rem;background:var(--solid)}
-.tg span.l{border-style:dashed;color:var(--muted)}
-.lg{width:22px;height:22px;border-radius:6px;color:#fff;font-size:.62rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
-.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.fl button{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.85rem;font-weight:600;transition:.2s}
-.fl button.on,.fl button:hover{background:linear-gradient(90deg,var(--p),var(--a));color:#0F172A;border-color:transparent}
-.pc{display:flex;flex-direction:column;padding:0;overflow:hidden}
-.pc.f{grid-column:span 2}
-.shot{height:150px;background:linear-gradient(135deg,rgba(var(--pr),.25),rgba(var(--ar),.25));display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--pt);gap:6px;font-size:.78rem;font-weight:600}
-.pb{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.cat{font-size:.74rem;font-weight:700;color:var(--at);text-transform:uppercase;letter-spacing:.06em}
-.star{font-size:.7rem;background:linear-gradient(90deg,var(--p),var(--a));color:#0F172A;padding:2px 10px;border-radius:999px;margin-left:6px;text-transform:none;letter-spacing:0}
-.kf{list-style:none;font-size:.85rem;color:var(--muted)}.kf li::before{content:"✓ ";color:var(--pt);font-weight:700}
-.pa{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
-dialog{border:1px solid var(--line);border-radius:20px;background:var(--solid);color:var(--text);max-width:560px;width:calc(100% - 32px);padding:28px;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(15,23,42,.6);backdrop-filter:blur(4px)}
-dialog h3{font-size:1.4rem;margin-bottom:4px}dialog h4{margin:16px 0 4px;color:var(--pt);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}dialog p,dialog li{color:var(--muted);font-size:.93rem}dialog ul{padding-left:18px}
-.fm label,.dm label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 6px}
-input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
-textarea{min-height:100px;resize:vertical}
-fieldset{border:0}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.opts label{display:flex;gap:10px;align-items:center;margin:0;padding:12px;border:1px solid var(--line);border-radius:12px;font-weight:500;cursor:pointer;background:var(--bg)}
-.opts input{width:auto}
-#prog{display:flex;list-style:none;gap:6px;margin-bottom:8px}
-#prog li{flex:1;height:6px;border-radius:6px;background:var(--line)}#prog li.on{background:linear-gradient(90deg,var(--p),var(--a))}
-.err{color:#ef4444;font-size:.88rem;min-height:1.4em;margin-top:12px}
-.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
-.sum{display:grid;gap:8px;font-size:.92rem}.sum div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}.sum b{flex-shrink:0}.sum span{color:var(--muted);text-align:right;overflow-wrap:anywhere}
-.note{font-size:.8rem;color:var(--muted);margin-top:10px}
-.tot{font-size:2rem;font-weight:800}
-.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
-.tl .c{position:relative;padding-top:44px}.tl .c::before{counter-increment:s;content:"0" counter(s);position:absolute;top:14px;left:24px;font-weight:800;font-size:1.3rem;background:linear-gradient(90deg,var(--gp),var(--ga));-webkit-background-clip:text;background-clip:text;color:transparent}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}summary::-webkit-details-marker{display:none}
-details[open] summary svg{transform:rotate(180deg)}details p{color:var(--muted);margin-top:10px;font-size:.93rem}
-.ct{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
-.ct a.row{display:flex;gap:12px;align-items:center;margin-bottom:14px;color:var(--muted)}.ct a.row:hover{color:var(--pt)}
-footer{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:20px}
-.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}.ft p{color:var(--muted);font-size:.9rem;max-width:340px;margin-top:8px}
-.fn{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}.fn a:hover{color:var(--pt)}
-.cp{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.84rem;color:var(--muted)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:12px;font-size:.9rem;transition:.3s;z-index:90;max-width:90%}
-#toast.s{transform:translateX(-50%)}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
-@media(max-width:860px){.hero,.g2,.ct{grid-template-columns:1fr}.pc.f{grid-column:auto}.vis{order:-1;max-width:260px}
-#burger{display:inline-flex}.nav ul{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--solid);padding:12px 20px;border-bottom:1px solid var(--line);display:none}.nav ul.open{display:flex}.hire{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
-
-.pg{display:flex;list-style:none;gap:6px;margin-bottom:8px}.pg li{flex:1;height:6px;border-radius:6px;background:var(--line)}.pg li.on{background:linear-gradient(90deg,var(--p),var(--a))}
-.dp label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 6px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}.stats .c{padding:16px}.stats b{font-size:1.7rem;display:block}.stats small{color:var(--muted)}
-.bars{display:flex;align-items:flex-end;gap:12px;height:120px;margin:10px 0 20px}.bars div{flex:1;text-align:center;font-size:.7rem;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end;height:100%}.bars i{display:block;background:linear-gradient(180deg,var(--a),var(--p));border-radius:8px 8px 0 0;margin-bottom:4px}
-.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
-.st{padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;text-transform:capitalize}.st.new{background:rgba(var(--ar),.15);color:var(--at)}.st.pending{background:rgba(245,158,11,.15);color:#d97706}.st.completed{background:rgba(34,197,94,.15);color:#16a34a}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tools>*{flex:1;min-width:150px}
-.ft2{font-style:italic;color:var(--muted)}
-
-
-h1,h2{letter-spacing:-.02em}
-:root[data-theme="dark"] body{background-image:radial-gradient(60% 45% at 85% 0%,rgba(20,184,166,.20),transparent),radial-gradient(55% 45% at 0% 8%,rgba(14,165,233,.22),transparent)}
-.c{box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.07)}
-.c:hover{box-shadow:0 14px 44px rgba(var(--pr),.28),inset 0 1px 0 rgba(255,255,255,.1)}
-.btn.p:hover{box-shadow:0 12px 30px rgba(var(--pr),.45)}
-.btn.g:hover{background:rgba(var(--pr),.12)}
-.pf{box-shadow:0 24px 70px rgba(var(--pr),.35)}
-.ico{border:1px solid var(--line)}
-header.nav{box-shadow:0 1px 0 var(--line)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px}.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--p),var(--a))}
-</style>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<!-- Before the page paints: mark that JavaScript runs (enables the scroll-reveal) and apply the theme
+     (saved choice first, otherwise the device's light/dark setting). If you edit this line, update its
+     sha256 hash in vercel.json (Content-Security-Policy). -->
+<script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t})()</script>
+<!-- Structured data for search engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Shanza",
+  "jobTitle": "Full-Stack Web Developer",
+  "description": "Full-Stack Web Developer building responsive websites, WordPress sites, management systems and custom forms with Supabase, GitHub and Vercel.",
+  "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Responsive Web Design", "WordPress", "Supabase", "PostgreSQL", "Git", "GitHub", "Vercel"]
+}
+</script>
+<!-- Scripts run in this order after the HTML is parsed (defer) -->
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/utils.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
+<script src="assets/js/nav.js" defer></script>
+<script src="assets/js/render.js" defer></script>
+<script src="assets/js/projects.js" defer></script>
+<script src="assets/js/inquiry-form.js" defer></script>
+<script src="assets/js/demos/tabs.js" defer></script>
+<script src="assets/js/demos/multistep.js" defer></script>
+<script src="assets/js/demos/quote.js" defer></script>
+<script src="assets/js/demos/booking.js" defer></script>
+<script src="assets/js/demos/dashboard.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="nav"><div class="wrap">
 <a href="#home" class="logo" aria-label="Shanza home">Shanza<span>.</span></a>
 <nav aria-label="Main"><ul id="menu">
-<li><a href="#home" data-s="home">Home</a></li><li><a href="#about" data-s="about">About</a></li><li><a href="#skills" data-s="skills">Skills</a></li><li><a href="#services" data-s="services">Services</a></li><li><a href="#projects" data-s="projects">Projects</a></li><li><a href="#contact" data-s="contact">Contact</a></li></ul></nav>
-<div class="r"><button class="ib" id="theme" aria-label="Toggle dark or light mode"></button><a href="#start" class="btn p sm hire">Hire Me</a><button class="ib" id="burger" aria-label="Open menu" aria-expanded="false"></button></div>
+<li><a href="#home" data-s="home">Home</a></li><li><a href="#about" data-s="about">About</a></li><li><a href="#skills" data-s="skills">Skills</a></li><li><a href="#services" data-s="services">Services</a></li><li><a href="#projects" data-s="projects">Projects</a></li><li><a href="#contact" data-s="contact">Contact</a></li><li class="m-only"><a href="#start" class="btn p sm">Hire Me</a></li></ul></nav>
+<div class="r"><button class="ib" id="theme" aria-label="Switch to light mode"></button><a href="#start" class="btn p sm hire">Hire Me</a><button class="ib" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"></button></div>
 </div></header>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
+<noscript><p class="note nojs">Some sections (skills, projects, demos and forms) need JavaScript. Please enable it to see everything.</p></noscript>
 <section id="home" class="hero">
 <div>
 <span class="badge"><i></i>Available for Freelance Projects</span>
@@ -158,7 +87,7 @@ header.nav{box-shadow:0 1px 0 var(--line)}
 </div>
 <div class="vis">
 <div class="pf"><div class="in">
-<!-- Replace the placeholder circle below with your photo: <img src="photo.jpg" alt="Shanza" loading="lazy" style="width:150px;height:150px;border-radius:50%;object-fit:cover"> -->
+<!-- To add your photo, replace the placeholder circle below with: <img class="photo" src="assets/img/profile.webp" alt="Shanza" width="150" height="150"> -->
 <div class="av"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
 <b>Shanza</b><small>Full-Stack Web Developer</small>
 </div></div>
@@ -187,51 +116,52 @@ header.nav{box-shadow:0 1px 0 var(--line)}
 <section id="projects" class="rv">
 <p class="eyebrow">Portfolio</p><h2>Featured Projects</h2><p class="sub">A selection of websites and systems I have built.</p>
 <div class="fl" id="fl" role="group" aria-label="Filter projects"></div>
+<p class="sr-only" id="pjn" aria-live="polite"></p>
 <div class="g3" id="pj"></div>
 </section>
 
 <section id="demo" class="rv">
 <p class="eyebrow">Live Demos</p><h2>Experience My Work</h2><p class="sub">Four working demos you can try right now. They use fictional sample data, nothing is saved, and no personal information is sent anywhere.</p>
-<div class="fl" id="dt" role="tablist" aria-label="Demos"><button class="on" role="tab" aria-selected="true" data-t="0">Multi-Step Form</button><button role="tab" aria-selected="false" data-t="1">Quotation Calculator</button><button role="tab" aria-selected="false" data-t="2">Booking System</button><button role="tab" aria-selected="false" data-t="3">Admin Dashboard</button></div>
-<div class="dpn" data-p="0"><div class="c dp" style="max-width:760px">
-<ol class="pg" id="a1p"><li class="on"></li><li></li><li></li><li></li></ol>
+<div class="fl" id="dt" role="tablist" aria-label="Demos"><button class="on" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" data-t="0">Multi-Step Form</button><button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" data-t="1">Quotation Calculator</button><button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-t="2">Booking System</button><button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-t="3">Admin Dashboard</button></div>
+<div class="dpn" data-p="0" id="panel-0" role="tabpanel" aria-labelledby="tab-0"><div class="c dp w-760">
+<ol class="pg" id="a1p" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
 <form id="a1" novalidate>
-<fieldset><legend class="eyebrow">Step 1 · Personal information</legend><label for="a1n">Name</label><input id="a1n"><label for="a1e">Email</label><input id="a1e" type="email"></fieldset>
-<fieldset hidden><legend class="eyebrow">Step 2 · Service selection</legend><label for="a1s">Service</label><select id="a1s"><option value="">Select…</option><option>Business Website</option><option>WordPress Website</option><option>Management System</option><option>Booking System</option></select></fieldset>
-<fieldset hidden><legend class="eyebrow">Step 3 · Project requirements</legend><label for="a1r">Requirements</label><textarea id="a1r"></textarea></fieldset>
-<fieldset hidden><legend class="eyebrow">Step 4 · Review &amp; confirm</legend><div class="sum" id="a1v"></div></fieldset>
+<fieldset><legend class="eyebrow" tabindex="-1">Step 1<span class="sr-only"> of 4</span> · Personal information</legend><label for="a1n">Name</label><input id="a1n" required><label for="a1e">Email</label><input id="a1e" type="email" required></fieldset>
+<fieldset hidden><legend class="eyebrow" tabindex="-1">Step 2<span class="sr-only"> of 4</span> · Service selection</legend><label for="a1s">Service</label><select id="a1s" required><option value="">Select…</option><option>Business Website</option><option>WordPress Website</option><option>Management System</option><option>Booking System</option></select></fieldset>
+<fieldset hidden><legend class="eyebrow" tabindex="-1">Step 3<span class="sr-only"> of 4</span> · Project requirements</legend><label for="a1r">Requirements</label><textarea id="a1r" required></textarea></fieldset>
+<fieldset hidden><legend class="eyebrow" tabindex="-1">Step 4<span class="sr-only"> of 4</span> · Review &amp; confirm</legend><div class="sum" id="a1v"></div></fieldset>
 <div class="err" id="a1m" role="alert"></div>
 <div class="nav2"><button type="button" class="btn g" id="a1b" hidden>Previous</button><span></span><button type="button" class="btn p" id="a1x">Next</button><button type="submit" class="btn p" id="a1c" hidden>Confirm (demo)</button></div>
 </form>
-<div id="a1d" hidden><h3>Demo complete</h3><p class="note" style="font-size:.95rem">This was a demonstration. Nothing was saved or sent.</p><p style="margin-top:12px"><button class="btn g sm" id="a1r2" type="button">Try again</button></p></div>
+<div id="a1d" hidden><h3 tabindex="-1">Demo complete</h3><p class="note text-lg">This was a demonstration. Nothing was saved or sent.</p><p class="mt-12"><button class="btn g sm" id="a1r2" type="button">Try again</button></p></div>
 <p class="note">Demo form with fictional use. Do not enter real personal information.</p>
 </div></div>
-<div class="dpn" data-p="1" hidden>
-<div class="c dm" style="max-width:760px">
-<div class="g3" style="gap:0 18px">
+<div class="dpn" data-p="1" id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+<div class="c dm w-760">
+<div class="g3 gap-col">
 <div><label for="qs">Service</label><select id="qs"></select></div>
 <div><label for="qp">Number of pages: <b id="qpv">5</b></label><input type="range" id="qp" min="1" max="20" value="5"></div></div>
-<label>Extras</label><div class="opts" id="qx"></div>
-<div style="margin-top:20px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px"><div><div class="note" style="margin:0">Estimated total (demo)</div><div class="tot grad" id="qt"></div></div><div class="note" id="qsum" style="max-width:340px;text-align:right"></div></div>
+<span class="lbl" id="qxl">Extras</span><div class="opts" id="qx" role="group" aria-labelledby="qxl"></div>
+<div class="q-total"><div><div class="note m-0">Estimated total (demo)</div><div class="tot grad" id="qt" aria-live="polite"></div></div><div class="note q-sum" id="qsum" aria-live="polite"></div></div>
 <p class="note">Demonstration only. Real quotes depend on your actual requirements.</p>
 </div>
 </div>
-<div class="dpn" data-p="2" hidden><div class="c dp" style="max-width:760px">
-<div class="g3" style="gap:0 18px">
-<div><label for="bi">Check-in</label><input type="date" id="bi"></div><div><label for="bo">Check-out</label><input type="date" id="bo"></div>
-<div><label for="br">Room</label><select id="br"></select></div><div><label for="bg">Guests</label><select id="bg"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
-<div><label for="bn">Name</label><input id="bn"></div><div><label for="be">Email</label><input id="be" type="email"></div></div>
+<div class="dpn" data-p="2" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden><div class="c dp w-760">
+<div class="g3 gap-col">
+<div><label for="bi">Check-in</label><input type="date" id="bi" required></div><div><label for="bo">Check-out</label><input type="date" id="bo" required></div>
+<div><label for="br">Room</label><select id="br" required></select></div><div><label for="bg">Guests</label><select id="bg"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div><label for="bn">Name</label><input id="bn" required></div><div><label for="be">Email</label><input id="be" type="email" required></div></div>
 <div class="err" id="bm" role="alert"></div>
-<p style="margin-top:12px"><button type="button" class="btn p" id="bk1">Review Booking</button></p>
-<div id="bsum" hidden style="margin-top:18px"><h3 style="margin-bottom:8px">Booking summary</h3><div class="sum" id="bs"></div><p style="margin-top:14px"><button type="button" class="btn p" id="bk2">Confirm Demo Booking</button></p></div>
+<p class="mt-12"><button type="button" class="btn p" id="bk1">Review Booking</button></p>
+<div id="bsum" class="mt-18" hidden><h3 class="mb-8">Booking summary</h3><div class="sum" id="bs"></div><p class="mt-14"><button type="button" class="btn p" id="bk2">Confirm Demo Booking</button></p></div>
 <p class="note">Demo booking with illustrative prices. Nothing is saved or sent.</p>
 </div></div>
-<div class="dpn" data-p="3" hidden><div class="c dp">
-<p class="note" style="margin:0 0 12px">Sample data only. Clients and records are fictional.</p>
+<div class="dpn" data-p="3" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden><div class="c dp">
+<p class="note mb-12">Sample data only. Clients and records are fictional.</p>
 <div class="stats" id="as"></div>
-<h3 style="font-size:.95rem">Inquiries by project type</h3><div class="bars" id="ab"></div>
+<h3 class="text-lg">Inquiries by project type</h3><div class="bars" id="ab" tabindex="0" role="group" aria-label="Inquiries by project type (sample data)"></div>
 <div class="tools"><input id="aq" type="search" placeholder="Search sample records…" aria-label="Search records"><select id="af" aria-label="Filter by status"><option value="">All statuses</option><option value="new">New</option><option value="pending">Pending</option><option value="completed">Completed</option></select></div>
-<div class="tbl"><table><thead><tr><th>ID</th><th>Client (sample)</th><th>Project type</th><th>Status</th><th>Date</th></tr></thead><tbody id="at"></tbody></table></div>
+<div class="tbl" tabindex="0" role="region" aria-label="Sample records"><table><thead><tr><th>ID</th><th>Client (sample)</th><th>Project type</th><th>Status</th><th>Date</th></tr></thead><tbody id="at"></tbody></table></div>
 </div></div>
 </section>
 
@@ -252,177 +182,52 @@ header.nav{box-shadow:0 1px 0 var(--line)}
 
 <section id="faq" class="rv">
 <p class="eyebrow">FAQ</p><h2>Frequently Asked Questions</h2><p class="sub">Quick answers before we talk.</p>
-<div style="max-width:780px" id="fq"></div>
+<div class="w-780" id="fq"></div>
 </section>
 
 <section id="start" class="rv">
 <p class="eyebrow">Start a Project</p><h2>Tell me about your project</h2><p class="sub">Five quick steps. I will review your inquiry and reply by email.</p>
-<div class="c fm" style="max-width:760px">
-<ol id="prog"><li class="on"></li><li></li><li></li><li></li><li></li></ol>
+<div class="c fm w-760">
+<ol id="prog" class="pg" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li><li></li></ol>
 <form id="pf" novalidate>
-<fieldset><legend class="eyebrow">Step 1 · Personal information</legend>
-<label for="name">Full name *</label><input id="name" autocomplete="name">
-<label for="email">Email address *</label><input id="email" type="email" autocomplete="email">
+<fieldset><legend class="eyebrow" tabindex="-1">Step 1<span class="sr-only"> of 5</span> · Personal information</legend>
+<label for="name">Full name *</label><input id="name" autocomplete="name" required>
+<label for="email">Email address *</label><input id="email" type="email" autocomplete="email" required>
 <label for="phone">Phone number (optional)</label><input id="phone" type="tel" autocomplete="tel">
-<label for="company">Company name (optional)</label><input id="company" autocomplete="organization"></fieldset>
-<fieldset hidden><legend class="eyebrow">Step 2 · Project type *</legend><div class="opts" id="types"></div></fieldset>
-<fieldset hidden><legend class="eyebrow">Step 3 · Project details</legend>
-<label for="desc">Project description *</label><textarea id="desc"></textarea>
-<label for="feat">Required features</label><textarea id="feat" style="min-height:70px"></textarea>
+<label for="company">Company name (optional)</label><input id="company" autocomplete="organization">
+<div class="hp" aria-hidden="true"><label for="hp">Leave this field empty</label><input id="hp" name="hp_field" tabindex="-1" autocomplete="off"></div></fieldset>
+<fieldset hidden><legend class="eyebrow" tabindex="-1">Step 2<span class="sr-only"> of 5</span> · Project type *</legend><div class="opts" id="types" role="radiogroup" aria-required="true" aria-label="Project type"></div></fieldset>
+<fieldset hidden><legend class="eyebrow" tabindex="-1">Step 3<span class="sr-only"> of 5</span> · Project details</legend>
+<label for="desc">Project description *</label><textarea id="desc" required></textarea>
+<label for="feat">Required features</label><textarea id="feat" class="h-70"></textarea>
 <label for="url">Existing website URL (optional)</label><input id="url" type="url" placeholder="https://"></fieldset>
-<fieldset hidden><legend class="eyebrow">Step 4 · Budget &amp; timeline</legend>
-<label for="budget">Estimated budget *</label><select id="budget"><option value="">Select…</option><option>Not sure yet</option><option>Under PKR 50,000</option><option>PKR 50,000 – 150,000</option><option>PKR 150,000 – 300,000</option><option>Above PKR 300,000</option></select>
+<fieldset hidden><legend class="eyebrow" tabindex="-1">Step 4<span class="sr-only"> of 5</span> · Budget &amp; timeline</legend>
+<label for="budget">Estimated budget *</label><select id="budget" required><option value="">Select…</option><option>Not sure yet</option><option>Under PKR 50,000</option><option>PKR 50,000 – 150,000</option><option>PKR 150,000 – 300,000</option><option>Above PKR 300,000</option></select>
 <label for="date">Preferred completion date</label><input id="date" type="date">
-<div class="opts" style="margin-top:12px"><label><input type="checkbox" id="flex"> My timeline is flexible</label></div></fieldset>
-<fieldset hidden><legend class="eyebrow">Step 5 · Review &amp; submit</legend><div class="sum" id="rv"></div></fieldset>
+<div class="opts mt-12"><label><input type="checkbox" id="flex"> My timeline is flexible</label></div></fieldset>
+<fieldset hidden><legend class="eyebrow" tabindex="-1">Step 5<span class="sr-only"> of 5</span> · Review &amp; submit</legend><div class="sum" id="rv"></div></fieldset>
 <div class="err" id="err" role="alert"></div>
 <div class="nav2"><button type="button" class="btn g" id="bk" hidden>Previous</button><span></span>
 <button type="button" class="btn p" id="nx">Next</button><button type="submit" class="btn p" id="sb" hidden>Submit Inquiry</button></div>
 </form>
-<div id="ok" hidden><h3>Thank you!</h3><p class="note" style="font-size:.95rem">Your inquiry was received. I will get back to you by email.</p></div>
+<div id="ok" hidden><h3 tabindex="-1">Thank you!</h3><p class="note text-lg">Your inquiry was received. I will get back to you by email.</p></div>
 </div>
 </section>
 
 <section id="contact" class="rv">
 <p class="eyebrow">Contact</p><h2>Let’s talk</h2><p class="sub">Open for freelance projects. Reach me through any channel below.</p>
-<div class="ct"><div class="c" id="cl"></div><div class="c"><h3 style="margin-bottom:8px">Freelance availability</h3><p>I am currently available for new projects: business websites, WordPress, management systems and custom forms.</p><p style="margin:14px 0"><a href="#start" class="btn p">Start a Project</a></p></div></div>
+<div class="ct"><div class="c" id="cl"></div><div class="c"><h3 class="mb-8">Freelance availability</h3><p>I am currently available for new projects: business websites, WordPress, management systems and custom forms.</p><p class="my-14"><a href="#start" class="btn p">Start a Project</a></p></div></div>
 </section>
 </main>
 
 <footer><div class="wrap">
 <div class="ft"><div><a href="#home" class="logo">Shanza<span>.</span></a><p>Full-Stack Web Developer creating modern websites, web apps and management systems for growing businesses.</p></div>
-<div class="fn" aria-label="Footer"><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div></div>
+<nav class="fn" aria-label="Footer"><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></div>
 <div class="cp"><span>© <span id="yr"></span> Shanza. Designed &amp; Developed by Shanza.</span><button class="ib" id="top" aria-label="Back to top"></button></div>
 </div></footer>
 
-<dialog id="md" aria-labelledby="mt"><div id="mb"></div><div style="margin-top:20px"><button class="btn p sm" id="mc">Close</button></div></dialog>
+<dialog id="md" aria-labelledby="mt"><div id="mb"></div><div class="mt-20"><button class="btn p sm" id="mc">Close</button></div></dialog>
 <div id="toast" role="status"></div>
 
-<script>
-const CFG={email:'shanzaazhar24@gmail.com',whatsapp:'',github:'',linkedin:'',cv:'',supabaseUrl:'',supabaseKey:''};
-const P={code:'<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',monitor:'<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/>',db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>',cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2l2.7 12.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 7H5"/>',dash:'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',cal:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',calc:'<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',form:'<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',phone:'<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/>',lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>',moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 7L2 7"/>',gh:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5.3-1.2.3-2.4 0-3.5 0 0-1 0-3 1.5-2.6-.5-5.4-.5-8 0C6 2 5 2 5 2c-.3 1.1-.3 2.3 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1-.8 1.7-.2.6-.2 1.2-.2 1.8v4M9 18c-4.5 2-5-2-7-2"/>',in:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>',wa:'<path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"/>',chev:'<path d="m6 9 6 6 6-6"/>',up:'<path d="m18 15-6-6-6 6"/>',tick:'<path d="M20 6 9 17l-5-5"/>',layers:'<path d="m12 2 10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5"/>',zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',eye:'<circle cx="12" cy="12" r="3"/><path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8S2 12 2 12z"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5V22h16"/>',bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',img:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>'};
-const I=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('s');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('s'),3200)}
-
-/* ---- editable data ---- */
-const HL=[['layers','Full-Stack Development'],['bulb','Custom Business Solutions'],['phone','Responsive Web Design'],['db','Database-Driven Applications'],['zap','Problem Solving'],['book','Continuous Learning']];
-const COL={HTML5:'#e34f26',CSS3:'#1572b6',JavaScript:'#d4b700',Supabase:'#3ecf8e',PostgreSQL:'#336791',WordPress:'#21759b',Git:'#f05032',GitHub:'#24292f',Vercel:'#000','React.js':'#0ea5c4','Node.js':'#339933'};
-const SK=[['Frontend Development',['HTML5','CSS3','JavaScript','Responsive Web Design']],['Backend & Database',['Supabase','PostgreSQL','Database Management','User Authentication','CRUD Operations']],['CMS Development',['WordPress','WordPress Customization']],['Forms & Business Solutions',['Custom Forms','Multi-Step Forms','Conditional Logic','Form Validation','Quotation Calculators','Booking Systems','Admin Dashboards']],['Development & Deployment',['Git','GitHub','Vercel','Version Control']],['Currently Learning',['React.js','Node.js'],1]];
-const SV=[['globe','Custom Website Development','Fast, branded websites that make a strong first impression and turn visitors into customers.'],['monitor','WordPress Development','Easy-to-manage WordPress sites you can update yourself without touching code.'],['cart','E-commerce Websites','Clean online stores that present your products clearly and make buying simple.'],['layers','Full-Stack Web Applications','Complete apps with front end, database and login, built around your workflow.'],['dash','Management Systems','Replace paperwork and spreadsheets with one organized, secure system.'],['form','Custom & Multi-Step Forms','Guided forms that collect the right information and reduce abandoned submissions.'],['cal','Booking & Reservation Systems','Let customers book online while you track every reservation in one place.'],['calc','Quotation & Price Calculators','Give customers instant estimates and capture qualified leads automatically.'],['dash','Admin Dashboard Development','Clear dashboards to view, search and manage your data without technical help.'],['db','Database & Authentication','Secure user login and reliable data storage using Supabase and PostgreSQL.'],['phone','Responsive Website Design','Layouts that look and work great on phones, tablets and desktops.'],['cloud','Hosting & Deployment','Launch on Vercel with GitHub version control for smooth, safe updates.']];
-/* Add live/gh links and shot (image URL) here. Leave empty if not available. */
-const PJ=[
-{t:'Hotel Management System',c:['Full-Stack Applications','Management Systems'],f:1,d:'Full-stack system for managing hotel operations from one secure admin panel.',s:['Supabase','GitHub','Vercel'],k:['Bookings and rooms','Admin dashboard','User login'],pr:'Hotels often track bookings and rooms across paper and spreadsheets, which is slow and error-prone.',so:'A database-driven system with login and an admin dashboard that keeps hotel records in one place.',live:'',gh:'',shot:''},
-{t:'Quotation Calculator',c:['Full-Stack Applications','Forms & Calculators'],f:1,d:'Multi-step price calculator for windows and doors with an admin dashboard.',s:['HTML','CSS','JavaScript'],k:['Multi-step form','Instant price estimate','Admin dashboard'],pr:'Customers wanted a price estimate without waiting for a manual quotation.',so:'A guided multi-step form that calculates an estimate instantly, with an admin view of requests.',live:'',gh:'',shot:''},
-{t:'Restaurant Website',c:['Business Websites'],d:'Website for a Mirpur restaurant with breakfast, lunch, brunch and dinner menus.',s:['HTML','CSS'],k:['Desi, English, continental and Chinese menu','Responsive layout'],live:'',gh:'',shot:''},
-{t:'Women’s Bag Store',c:['E-commerce'],d:'Online collection of 14 bag styles with a pink theme and clean collection layout.',s:['HTML','CSS'],k:['14 bag styles','Collection-style layout'],live:'',gh:'',shot:''},
-{t:'Skin Specialist Website',c:['Business Websites'],d:'Professional website presenting a skin specialist’s qualifications and treatments.',s:['HTML','CSS'],k:['Doctor profile','Treatment services'],live:'',gh:'',shot:''},
-{t:'Jewellery Store',c:['E-commerce'],d:'Pakistani jewellery collection with necklaces, earrings, rings and bridal sets.',s:['HTML','CSS'],k:['Bridal and daily wear categories','Product collections'],live:'',gh:'',shot:''},
-{t:'Academy Website',c:['Business Websites'],d:'Website for an academy offering computer and English courses.',s:['HTML','CSS'],k:['Course listings','Home and About pages'],live:'',gh:'',shot:''},
-{t:'WordPress Business Website',c:['WordPress','Business Websites'],d:'Easy-to-edit WordPress website with a custom design.',s:['WordPress'],k:['Editable content','Custom design'],live:'',gh:'',shot:''}];
-const CATS=['All Projects','Business Websites','WordPress','Full-Stack Applications','Forms & Calculators','E-commerce','Management Systems'];
-const PR=[['Discovery','Understand the client’s business and requirements.'],['Planning','Define features, functionality, and project structure.'],['Design','Create modern, user-friendly interfaces.'],['Development','Build the frontend, backend, and database.'],['Testing','Check functionality, responsiveness, and performance.'],['Deployment','Launch the website and discuss ongoing support.']];
-const WY=[['code','Clean & Maintainable Code','Organized code that is easy to update later.'],['phone','Mobile-First Development','Designed for phones first, then larger screens.'],['bulb','Customized Business Solutions','Built around your needs, not a generic template.'],['lock','Secure Development Practices','Careful handling of data, login and access.'],['monitor','User-Friendly Interfaces','Simple, clear layouts your customers can use easily.'],['eye','Attention to Detail','Consistent spacing, typography and behavior.'],['db','Database Integration','Reliable data storage with Supabase and PostgreSQL.'],['zap','Performance-Focused','Light pages that load quickly.'],['msg','Clear Communication','Plain updates at every stage of the project.']];
-const FQ=[['What types of websites do you develop?','Business websites, WordPress sites, online stores, booking sites and custom web applications.'],['Do you build custom management systems?','Yes. I build database-driven systems with user login and admin dashboards, such as hotel or booking management.'],['Can you create multi-step forms and quotation calculators?','Yes. I build guided multi-step forms with validation and calculators that give instant estimates.'],['Do you develop WordPress websites?','Yes, including customization so you can manage content yourself.'],['Will my website be mobile-friendly?','Yes. Every site I build is responsive and tested on different screen sizes.'],['Can you integrate a database and user authentication?','Yes. I use Supabase and PostgreSQL for data storage and secure authentication.'],['How long does website development take?','It depends on the scope and features. After I understand your requirements, I can suggest a realistic timeline.'],['How much does a website cost?','Cost depends on the type of project and features needed. Send me your requirements and I will provide a quote.'],['Do you provide hosting and deployment?','Yes. I deploy projects on Vercel with GitHub version control and can discuss ongoing support.'],['Can you update an existing website?','Yes. I can redesign, fix or add features to an existing website.']];
-const TYPES=['Business Website','WordPress Website','E-commerce Website','Management System','Custom Web Application','Custom Form','Multi-Step Form','Booking System','Quotation Calculator','Other'];
-const QS={'Business website':[300,40],'WordPress website':[250,35],'E-commerce website':[500,60],'Custom web application':[800,90]};
-const QX=[['Admin dashboard',250],['User login',150],['Multi-step form',120],['Booking feature',200]];
-
-/* ---- theme, nav ---- */
-const root=document.documentElement;
-try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
-const dark=()=>root.dataset.theme!=='light';
-const tIco=()=>{$('#theme').innerHTML=I(dark()?'sun':'moon',20)};
-$('#theme').onclick=()=>{const n=dark()?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}tIco()};tIco();
-$('#burger').innerHTML=I('menu',20);$('#top').innerHTML=I('up',18);
-$('#burger').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o);$('#burger').innerHTML=I(o?'x':'menu',20)};
-$$('#menu a').forEach(a=>a.onclick=()=>{$('#menu').classList.remove('open');$('#burger').innerHTML=I('menu',20)});
-$('#top').onclick=()=>scrollTo({top:0});
-$('#yr').textContent=new Date().getFullYear();
-const links=$$('#menu a');
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('act',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-$$('main section').forEach(s=>{if(links.some(a=>a.dataset.s===s.id))so.observe(s)});
-const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.08});
-$$('.rv').forEach(e=>ro.observe(e));
-
-/* ---- config links ---- */
-const SOC=[['gh','github','GitHub'],['in','linkedin','LinkedIn'],['mail','email','Email']];
-$('#soc').innerHTML=SOC.map(([i,k,n])=>`<a class="ib" data-cfg="${k}" href="#" aria-label="${n}">${I(i,20)}</a>`).join('');
-$('#cl').innerHTML=[['mail','email','Email'],['wa','whatsapp','WhatsApp'],['gh','github','GitHub'],['in','linkedin','LinkedIn']].map(([i,k,n])=>`<a class="row" data-cfg="${k}" href="#"><span class="ico" style="margin:0">${I(i)}</span>${n}${k==='email'?': '+CFG.email:''}</a>`).join('');
-$$('[data-cfg]').forEach(a=>{const k=a.dataset.cfg,v=CFG[k];if(v){a.href=k==='email'?'mailto:'+v:k==='whatsapp'?'https://wa.me/'+v:v;if(k!=='email'){a.target='_blank';a.rel='noopener'}}else a.addEventListener('click',e=>{e.preventDefault();toast('This link has not been added yet.')})});
-
-/* ---- render sections ---- */
-$('#hl').innerHTML=HL.map(([i,t])=>`<div class="c">${I(i,20)}${t}</div>`).join('');
-$('#sk').innerHTML=SK.map(([t,l,x])=>`<div class="c"><h3>${t}</h3><div class="tg">${l.map(n=>`<span class="${x?'l':''}">${COL[n]?`<i class="lg" style="background:${COL[n]}">${n.replace(/[^A-Z]/g,'').slice(0,2)||n[0]}</i>`:I('tick',14)}${n}</span>`).join('')}</div></div>`).join('');
-$('#sv').innerHTML=SV.map(([i,t,d])=>`<div class="c"><div class="ico">${I(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
-$('#tl').innerHTML=PR.map(([t,d])=>`<div class="c"><h3>${t}</h3><p>${d}</p></div>`).join('');
-$('#wy').innerHTML=WY.map(([i,t,d])=>`<div class="c"><div class="ico">${I(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
-$('#fq').innerHTML=FQ.map(([q,a])=>`<details><summary>${q}${I('chev',18)}</summary><p>${a}</p></details>`).join('');
-$('#fl').innerHTML=CATS.map((c,i)=>`<button class="${i?'':'on'}" data-c="${c}">${c}</button>`).join('');
-function draw(cat){$('#pj').innerHTML=PJ.map((p,i)=>({p,i})).filter(({p})=>cat==='All Projects'||p.c.includes(cat)).map(({p,i})=>`<article class="c pc ${p.f?'f':''}"><div class="shot">${p.shot?`<img src="${p.shot}" alt="${p.t} screenshot" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:I('img',30)+'Screenshot placeholder'}</div><div class="pb"><div class="cat">${p.c[0]}${p.f?'<span class="star">Featured</span>':''}</div><h3>${p.t}</h3><p>${p.d}</p><ul class="kf">${p.k.map(k=>`<li>${k}</li>`).join('')}</ul><div class="tg">${p.s.map(s=>`<span>${s}</span>`).join('')}</div><div class="pa">${btn(p.live,'Live Demo','p')}${btn(p.gh,'GitHub','g')}<button class="btn g sm" data-i="${i}">View Details</button></div></div></article>`).join('')}
-const btn=(u,n,k)=>u?`<a class="btn ${k} sm" href="${u}" target="_blank" rel="noopener">${n}</a>`:`<span class="btn ${k} sm off" aria-disabled="true" title="Link not added yet">${n}</span>`;
-$('#fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#fl button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.c)};draw('All Projects');
-$('#pj').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const p=PJ[b.dataset.i];$('#mb').innerHTML=`<div class="cat">${p.c.join(' · ')}</div><h3 id="mt">${p.t}</h3><h4>Overview</h4><p>${p.d}</p><h4>Problem</h4><p>${p.pr||'The business needed a clear, professional online presence.'}</p><h4>Solution</h4><p>${p.so||'A responsive website designed around the business’s products and services.'}</p><h4>Features</h4><ul>${p.k.map(k=>`<li>${k}</li>`).join('')}</ul><h4>Technologies</h4><p>${p.s.join(', ')}</p>`;$('#md').showModal()};
-$('#mc').onclick=()=>$('#md').close();$('#md').addEventListener('click',e=>{if(e.target.id==='md')$('#md').close()});
-
-/* ---- quotation demo ---- */
-$('#qs').innerHTML=Object.keys(QS).map(k=>`<option>${k}</option>`).join('');
-$('#qx').innerHTML=QX.map(([n,p],i)=>`<label><input type="checkbox" data-p="${p}" value="${n}"> ${n} (+${p})</label>`).join('');
-function calc(){const [b,pp]=QS[$('#qs').value],n=+$('#qp').value,ex=$$('#qx input:checked');const t=b+pp*n+ex.reduce((s,x)=>s+ +x.dataset.p,0);$('#qpv').textContent=n;$('#qt').textContent='PKR '+(t*10).toLocaleString('en-US');$('#qsum').textContent=`${$('#qs').value}, ${n} page${n>1?'s':''}${ex.length?', '+ex.map(x=>x.value).join(', '):''}`}
-$('.dm').addEventListener('input',calc);calc();
-
-/* ---- multi-step inquiry form ---- */
-$('#types').innerHTML=TYPES.map(t=>`<label><input type="radio" name="type" value="${t}"> ${t}</label>`).join('');
-const FS=$$('#pf fieldset');let st=0;
-const v=id=>$('#'+id).value.trim();
-function go(n){st=n;FS.forEach((f,i)=>f.hidden=i!==n);$$('#prog li').forEach((l,i)=>l.classList.toggle('on',i<=n));$('#bk').hidden=n===0;$('#nx').hidden=n===4;$('#sb').hidden=n!==4;$('#err').textContent='';if(n===4)review()}
-function check(n){if(n===0){if(v('name').length<2)return'Please enter your full name.';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))return'Please enter a valid email address.'}
-if(n===1&&!$('input[name=type]:checked'))return'Please choose a project type.';
-if(n===2&&v('desc').length<10)return'Please describe your project (at least 10 characters).';
-if(n===3){if(!v('budget'))return'Please select an estimated budget.';if(!v('date')&&!$('#flex').checked)return'Please choose a date or tick “timeline is flexible”.'}return''}
-const data=()=>({name:v('name'),email:v('email'),phone:v('phone'),company:v('company'),project_type:($('input[name=type]:checked')||{}).value||'',description:v('desc'),features:v('feat'),existing_url:v('url'),budget:v('budget'),completion_date:v('date')||null,flexible_timeline:$('#flex').checked});
-function review(){const d=data(),L=[['Name',d.name,0],['Email',d.email,0],['Phone',d.phone||'—',0],['Company',d.company||'—',0],['Project type',d.project_type,1],['Description',d.description,2],['Features',d.features||'—',2],['Website',d.existing_url||'—',2],['Budget',d.budget,3],['Timeline',d.flexible_timeline?'Flexible':d.completion_date||'—',3]];
-$('#rv').innerHTML=L.map(([k,x,s])=>`<div><b>${k}</b><span></span><button type="button" class="btn g sm" data-e="${s}">Edit</button></div>`).join('');$$('#rv div').forEach((r,i)=>r.querySelector('span').textContent=L[i][1])}
-$('#rv').onclick=e=>{const b=e.target.closest('[data-e]');if(b)go(+b.dataset.e)};
-$('#nx').onclick=()=>{const m=check(st);m?$('#err').textContent=m:go(st+1)};$('#bk').onclick=()=>go(st-1);
-$('#pf').addEventListener('submit',async e=>{e.preventDefault();const err=$('#err'),sb=$('#sb');
-for(let i=0;i<4;i++){const m=check(i);if(m){go(i);err.textContent=m;return}}
-if(!CFG.supabaseUrl||!CFG.supabaseKey){err.textContent='This form is not connected to a database yet, so nothing was sent. Please email me directly at '+CFG.email+'.';return}
-sb.disabled=true;sb.textContent='Sending…';err.textContent='';
-try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/inquiries',{method:'POST',headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(data())});
-if(!r.ok)throw new Error(r.status);$('#pf').hidden=true;$('#prog').hidden=true;$('#ok').hidden=false}
-catch(x){err.textContent='Sorry, your inquiry could not be sent. Please try again or email '+CFG.email+'.'}
-finally{sb.disabled=false;sb.textContent='Submit Inquiry'}});
-
-/* ---- demos ---- */
-function rows(el,L){el.replaceChildren();L.forEach(([k,x])=>{const d=document.createElement('div'),b=document.createElement('b'),sp=document.createElement('span');b.textContent=k;sp.textContent=x;d.append(b,sp);el.append(d)})}
-const okE=x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
-$('#dt').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#dt button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$$('.dpn').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)};
-(()=>{let s=0;const f=$$('#a1 fieldset'),pg=$$('#a1p li'),m=$('#a1m'),g=id=>$('#'+id).value.trim();
-function show(n){s=n;f.forEach((x,i)=>x.hidden=i!==n);pg.forEach((l,i)=>l.classList.toggle('on',i<=n));$('#a1b').hidden=!n;$('#a1x').hidden=n===3;$('#a1c').hidden=n!==3;m.textContent='';if(n===3)rows($('#a1v'),[['Name',g('a1n')],['Email',g('a1e')],['Service',g('a1s')],['Requirements',g('a1r')]])}
-function chk(){if(s===0){if(g('a1n').length<2)return'Please enter your name.';if(!okE(g('a1e')))return'Please enter a valid email.'}if(s===1&&!g('a1s'))return'Please select a service.';if(s===2&&g('a1r').length<10)return'Please add a few details (10+ characters).';return''}
-$('#a1x').onclick=()=>{const e=chk();e?m.textContent=e:show(s+1)};$('#a1b').onclick=()=>show(s-1);
-$('#a1').addEventListener('submit',e=>{e.preventDefault();$('#a1').hidden=true;$('#a1p').hidden=true;$('#a1d').hidden=false});
-$('#a1r2').onclick=()=>{$('#a1').reset();$('#a1').hidden=false;$('#a1p').hidden=false;$('#a1d').hidden=true;show(0)};
-})();
-(()=>{const t=new Date().toISOString().slice(0,10);$('#bi').min=t;$('#bo').min=t;const R={'Standard Room':8000,'Deluxe Room':12000,'Family Suite':18000},m=$('#bm');
-$('#br').innerHTML='<option value="">Select room…</option>'+Object.keys(R).map(k=>`<option>${k}</option>`).join('');
-$('#bk1').onclick=()=>{const i=$('#bi').value,o=$('#bo').value,r=$('#br').value,n=$('#bn').value.trim(),e=$('#be').value.trim(),nt=(new Date(o)-new Date(i))/864e5;
-if(!i||!o||!(nt>0))return m.textContent='Choose a check-out date after your check-in date.';if(!r)return m.textContent='Please select a room.';if(n.length<2||!okE(e))return m.textContent='Enter your name and a valid email.';
-m.textContent='';rows($('#bs'),[['Room',r],['Dates',i+' to '+o+' ('+nt+' night'+(nt>1?'s':'')+')'],['Guests',$('#bg').value],['Guest',n],['Demo total','PKR '+(R[r]*nt).toLocaleString('en-US')]]);$('#bsum').hidden=false};
-$('#bk2').onclick=()=>{$('#bsum').hidden=true;toast('Demo booking confirmed. Nothing was saved or sent.')};
-})();
-const DB=[['D-101','Demo Cafe','Business Website','new','2026-11-02'],['D-102','Sample Boutique','E-commerce Website','pending','2026-11-05'],['D-103','Example Clinic','Business Website','completed','2026-10-21'],['D-104','Test Academy','WordPress Website','pending','2026-11-10'],['D-105','Sample Resort','Management System','new','2026-11-14'],['D-106','Demo Jewellers','E-commerce Website','completed','2026-10-02'],['D-107','Example Traders','Quotation Calculator','new','2026-11-18'],['D-108','Sample Salon','Booking System','pending','2026-11-20']];
-(()=>{const c=k=>DB.filter(r=>r[3]===k).length;
-$('#as').innerHTML=[['Total',DB.length],['New',c('new')],['Pending',c('pending')],['Completed',c('completed')]].map(([k,n])=>`<div class="c"><small>${k}</small><b>${n}</b></div>`).join('');
-const ty=[...new Set(DB.map(r=>r[2]))],cn=ty.map(t=>DB.filter(r=>r[2]===t).length),mx=Math.max(...cn);
-$('#ab').innerHTML=ty.map((t,i)=>`<div title="${t}: ${cn[i]}"><i style="height:${cn[i]/mx*80}%"></i>${t.split(' ')[0]}</div>`).join('');
-function draw(){const q=$('#aq').value.toLowerCase(),f=$('#af').value,L=DB.filter(r=>(!f||r[3]===f)&&(!q||r.slice(0,3).join(' ').toLowerCase().includes(q)));
-$('#at').replaceChildren(...(L.length?L:[['','No matching records','','','']]).map(r=>{const tr=document.createElement('tr');r.forEach((x,i)=>{const td=document.createElement('td');if(i===3&&x){const sp=document.createElement('span');sp.className='st '+x;sp.textContent=x;td.append(sp)}else td.textContent=x;tr.append(td)});return tr}))}
-$('#aq').oninput=draw;$('#af').onchange=draw;draw()})();
-/* Testimonials: add genuine feedback here, e.g. {q:'Feedback text',n:'Client name',r:'Role or business'}. Section stays hidden while empty. */
-const TESTI=[];
-if(TESTI.length){$('#testimonials').hidden=false;$('#ts').innerHTML=TESTI.map(t=>`<figure class="c"><blockquote>“${t.q}”</blockquote><figcaption class="note"><b>${t.n}</b>${t.r?', '+t.r:''}</figcaption></figure>`).join('');$$('#testimonials').forEach(e=>ro.observe(e))}
-</script>
 </body>
 </html>

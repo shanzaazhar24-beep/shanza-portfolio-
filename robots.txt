@@ -1,0 +1,7 @@
+# Allow all search engines, except the private admin area and the API.
+# After deployment, add the sitemap line with your live address, e.g.:
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/

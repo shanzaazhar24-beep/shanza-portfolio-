@@ -1,0 +1,14 @@
+{
+  "name": "Shanza | Full-Stack Web Developer",
+  "short_name": "Shanza",
+  "description": "Modern websites, custom web applications, management systems and interactive forms for growing businesses.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
