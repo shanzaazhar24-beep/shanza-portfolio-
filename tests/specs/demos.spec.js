@@ -1,6 +1,6 @@
 // Functional tests: validation and behaviour of every interactive part of the page.
 const { test, expect } = require('./helpers');   // isolated from the real Supabase project
-const { addCSS, trackErrors, open, fillInquiry } = require('./helpers');
+const { addCSS, trackErrors, open, fillInquiry, withConfig } = require('./helpers');
 
 let errors;
 test.beforeEach(async ({ page }) => {
@@ -267,8 +267,8 @@ test.describe('Inquiry form', () => {
    --------------------------------------------------------------------------- */
 test.describe('Projects', () => {
   test('filters show the right number of projects', async ({ page }) => {
-    const expected = { 'All Projects': 8, 'Business Websites': 4, 'WordPress': 1, 'Full-Stack Applications': 2,
-      'Forms & Calculators': 1, 'E-commerce': 2, 'Management Systems': 1 };
+    // the three case studies have their own cards and pages, so "More work" lists the other six
+    const expected = { 'All Projects': 6, 'Business Websites': 4, 'E-commerce': 2, 'WordPress': 1 };
     for (const [cat, n] of Object.entries(expected)) {
       await page.locator('#fl button', { hasText: cat }).click();
       await expect(page.locator('#pj article')).toHaveCount(n);
@@ -278,45 +278,78 @@ test.describe('Projects', () => {
 
   test('details dialog opens with the project and closes by button, backdrop and Escape', async ({ page }) => {
     const md = page.locator('#md');
-    await page.locator('#pj [data-i="1"]').click();
+    await page.locator('#pj [data-i="3"]').click();
     await expect(md).toBeVisible();
-    await expect(page.locator('#mt')).toHaveText('Quotation Calculator');
-    await expect(page.locator('#mb')).toContainText('HTML, CSS, JavaScript');
+    await expect(page.locator('#mt')).toHaveText('Women’s Bag Store');
+    await expect(page.locator('#mb')).toContainText('HTML, CSS');
     await page.click('#mc');
     await expect(md).toBeHidden();
     await page.locator('#pj [data-i="2"]').click();
     await expect(page.locator('#mb')).toContainText('The business needed a clear, professional online presence.');
     await page.mouse.click(5, 5);   // backdrop
     await expect(md).toBeHidden();
-    await page.locator('#pj [data-i="0"]').click();
+    await page.locator('#pj [data-i]').first().click();
     await page.keyboard.press('Escape');
     await expect(md).toBeHidden();
   });
 
-  test('links that are not added yet are disabled placeholders', async ({ page }) => {
-    await expect(page.locator('#pj span.btn.off')).toHaveCount(16);
-    await expect(page.locator('#pj a.btn')).toHaveCount(0);
+  test('project links that are not added yet are left out, not shown disabled', async ({ page }) => {
+    await expect(page.locator('#pj .off')).toHaveCount(0);
+    await expect(page.locator('#pj a')).toHaveCount(0);
+    await expect(page.locator('#pj img')).toHaveCount(0);   // no screenshot set → no empty frame
+    await expect(page.locator('#pj button')).toHaveCount(6);
+  });
+
+  test('case-study cards link to their pages', async ({ page, request }) => {
+    const links = page.locator('#projects .case h3 a');
+    await expect(links).toHaveCount(3);
+    for (const href of await links.evaluateAll(as => as.map(a => a.getAttribute('href')))) {
+      expect(href).toMatch(/^work\/[a-z-]+$/);
+      expect((await request.get('/' + href)).status(), href).toBe(200);
+    }
   });
 });
 
 test.describe('Links, theme toggle, back to top', () => {
-  test('email links use the configured address; unset links show a message', async ({ page }) => {
+  test('email links use the configured address; links not added yet are not shown', async ({ page }) => {
     await expect(page.locator('#soc a[data-cfg="email"]')).toHaveAttribute('href', /^mailto:.+@.+/);
     await expect(page.locator('#cl a[data-cfg="email"]')).toHaveAttribute('href', /^mailto:.+@.+/);
-    const gh = page.locator('#soc a[data-cfg="github"]');
-    await expect(gh).toHaveAttribute('aria-disabled', 'true');   // announced as unavailable
-    await gh.click({ force: true });
-    await expect(page.locator('#toast')).toHaveText('This link has not been added yet.');
-    await expect(page).toHaveURL(/\/$/);
+    for (const k of ['github', 'linkedin', 'cv', 'whatsapp']) {
+      for (const el of await page.locator(`[data-cfg="${k}"]`).all()) await expect(el).toBeHidden();
+    }
+    await expect(page.locator('[data-cfg][href="#"]')).toHaveCount(0);   // no dead "#" links
   });
 
-  test('theme toggle switches theme and icon', async ({ page }) => {
+  test('links appear once they are added in config.js', async ({ page }) => {
+    await withConfig(page, { github: 'https://github.com/example', linkedin: 'https://www.linkedin.com/in/example', cv: 'assets/cv.pdf', whatsapp: '+92 300 0000000' });
+    await page.goto('/');
+    await expect(page.locator('#soc a[data-cfg="github"]')).toHaveAttribute('href', 'https://github.com/example');
+    await expect(page.locator('#soc a[data-cfg="github"]')).toHaveAttribute('rel', 'noopener');
+    await expect(page.locator('#soc a[data-cfg="cv"]')).toBeVisible();
+    await expect(page.locator('#cl a[data-cfg="whatsapp"]')).toHaveAttribute('href', 'https://wa.me/923000000000');
+  });
+
+  test('theme switch changes theme and icon, and System follows the device again', async ({ page }) => {
     const html = page.locator('html');
     const before = await html.getAttribute('data-theme');
+    const other = before === 'dark' ? 'light' : 'dark';
     const iconBefore = await page.locator('#theme').innerHTML();
     await page.click('#theme');
-    await expect(html).toHaveAttribute('data-theme', before === 'dark' ? 'light' : 'dark');
+    await page.click('#theme-' + other);
+    await expect(html).toHaveAttribute('data-theme', other);
     expect(await page.locator('#theme').innerHTML()).not.toBe(iconBefore);
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(other);
+    await page.click('#theme');
+    await page.click('#theme-system');
+    await expect(html).toHaveAttribute('data-theme', before);
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
+  });
+
+  test('theme panel closes when clicking elsewhere', async ({ page }) => {
+    await page.click('#theme');
+    await expect(page.locator('#tmenu')).toBeVisible();
+    await page.mouse.click(5, 400);
+    await expect(page.locator('#tmenu')).toBeHidden();
   });
 
   test('back to top returns to the top; footer shows the current year', async ({ page }) => {
