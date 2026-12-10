@@ -25,7 +25,7 @@ test.describe('Vercel config and security headers', () => {
   const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
   const csp = vercel.headers.find(h => h.source === '/(.*)').headers.find(x => x.key === 'Content-Security-Policy').value;
 
-  for (const file of ['index.html', '404.html', 'admin/index.html']) {
+  for (const file of ['index.html', '404.html', 'admin/index.html', 'work/portfolio-website.html', 'work/hotel-management-system.html', 'work/quotation-calculator.html']) {
     test(`CSP allows the inline theme script in ${file} (hash matches)`, () => {
       const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
       const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
@@ -37,7 +37,7 @@ test.describe('Vercel config and security headers', () => {
     });
   }
 
-  for (const url of ['/', '/missing-page', '/admin']) {
+  for (const url of ['/', '/missing-page', '/admin', '/work/portfolio-website', '/work/hotel-management-system', '/work/quotation-calculator']) {
     test(`${url} loads under the CSP with no violations or errors`, async ({ page }) => {
       const errors = trackErrors(page);
       await watchCSP(page);
