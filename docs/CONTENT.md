@@ -105,5 +105,5 @@ Replace it everywhere, then run the tests.
 
 ## Share image and icons
 
-Edit the text in `tests/tools/generate-images.js`, then `npm run images` in `tests/`
+Edit the text in `tests/tools/generate-images.js`, then run `npm run images` in `tests/`
 (`npm run images -- all` also rebuilds the icons).
