@@ -3,26 +3,65 @@
    Load order: base.css → components.css → sections.css
    ========================================================================== */
 
-/* ---- Design tokens (light theme) ---- */
+/* ---- Font: Plus Jakarta Sans, self-hosted (variable, weights 200–800) ----
+   Licensed under the SIL Open Font License 1.1 (assets/fonts/OFL.txt).
+   The Latin file is preloaded in each page's <head>; Latin Extended downloads
+   only when a page uses one of its characters (unicode-range). */
+@font-face{
+  font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;
+  src:url(../fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;
+  src:url(../fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* ---- Design tokens (light theme) ----
+   Brand colours stay fixed: Ocean Blue --p #0EA5E9, Teal --a #14B8A6, Navy #0F172A. */
 :root{
   --pr:14,165,233;            /* primary as RGB, for rgba() */
   --ar:20,184,166;            /* accent as RGB, for rgba() */
   --bg:#F8FAFC;
   --card:rgba(255,255,255,.78);
   --solid:#fff;
+  --surface:#fff;             /* cards and panels */
   --text:#0F172A;
   --muted:#475569;
-  --line:rgba(14,165,233,.22);
-  --p:#0EA5E9;                /* primary (sky) */
-  --a:#14B8A6;                /* accent (teal) */
+  --line:rgba(15,23,42,.10);  /* quiet borders: cards, dividers */
+  --line-2:#7C8BA1;           /* field and secondary-button borders (3:1 on the page) */
+  --p:#0EA5E9;                /* primary (Ocean Blue) */
+  --a:#14B8A6;                /* accent (Teal) */
   --pt:#0369A1;               /* primary text */
   --at:#0F766E;               /* accent text */
   --gp:#0284C7;               /* gradient start */
   --ga:#0D9488;               /* gradient end */
-  --sh:0 8px 30px rgba(14,165,233,.12);
+  --focus:#0369A1;            /* keyboard focus ring (3:1 or more on every surface) */
+  --sh:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  --sh-2:0 2px 4px rgba(15,23,42,.05),0 16px 40px rgba(14,165,233,.14);
   --err:#DC2626;              /* error text (4.5:1 on light backgrounds) */
   --warn-t:#92400E;           /* "pending" badge text */
   --ok-t:#166534;             /* "completed" badge text */
+
+  /* Type scale: fluid between a 360px phone and a 1440px desktop */
+  --fs-xs:.8125rem;                                  /* 13px  labels, legal */
+  --fs-sm:.9375rem;                                  /* 15px  card text, buttons */
+  --fs-md:1rem;                                      /* 16px  body */
+  --fs-lg:clamp(1.0625rem,1rem + .3vw,1.1875rem);    /* 17–19px lead paragraphs */
+  --fs-h3:1.125rem;                                  /* 18px */
+  --fs-h2:clamp(1.75rem,1.3rem + 1.9vw,2.625rem);    /* 28–42px */
+  --fs-h1:clamp(2.375rem,1.5rem + 3.6vw,4.25rem);    /* 38–68px */
+
+  /* Spacing scale (4px base), section rhythm and page gutter */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
+  --section:clamp(56px,3.2vw + 40px,96px);
+  --gutter:clamp(20px,4vw,40px);
+
+  /* Radius scale and motion */
+  --r-sm:10px;--r-md:12px;--r-lg:18px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -33,14 +72,18 @@
   --bg:#0F172A;
   --card:rgba(30,41,59,.62);
   --solid:#1E293B;
+  --surface:#152036;
   --text:#F1F5F9;
   --muted:#94A3B8;
-  --line:rgba(56,189,248,.22);
+  --line:rgba(148,163,184,.16);
+  --line-2:#64748B;
   --pt:#38BDF8;
   --at:#2DD4BF;
   --gp:#38BDF8;
   --ga:#2DD4BF;
-  --sh:0 10px 40px rgba(0,0,0,.4);
+  --focus:#2DD4BF;
+  --sh:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.28);
+  --sh-2:0 1px 0 rgba(255,255,255,.05) inset,0 18px 44px rgba(0,0,0,.4);
   --err:#F87171;
   --warn-t:#FBBF24;
   --ok-t:#4ADE80;
@@ -52,54 +95,65 @@
 /* The hidden attribute must always win, even over classes like .btn that set display */
 [hidden]{display:none!important}
 /* Anchor jumps stop below the 64px sticky header (+ phone notch) */
-html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
-  font-family:'Plus Jakarta Sans','Segoe UI',system-ui,Arial,sans-serif;
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  font-size:var(--fs-md);
   background:var(--bg);
   color:var(--text);
-  line-height:1.65;
+  line-height:1.6;
   overflow-x:hidden;
-  background-image:radial-gradient(60% 40% at 85% 0%,rgba(var(--ar),.12),transparent),radial-gradient(50% 40% at 0% 10%,rgba(var(--pr),.14),transparent);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background-image:radial-gradient(60% 40% at 85% 0%,rgba(var(--ar),.08),transparent),radial-gradient(50% 40% at 0% 10%,rgba(var(--pr),.10),transparent);
   background-repeat:no-repeat;
 }
 :root[data-theme="dark"] body{
-  background-image:radial-gradient(60% 45% at 85% 0%,rgba(20,184,166,.20),transparent),radial-gradient(55% 45% at 0% 8%,rgba(14,165,233,.22),transparent);
+  background-image:radial-gradient(60% 45% at 85% 0%,rgba(20,184,166,.16),transparent),radial-gradient(55% 45% at 0% 8%,rgba(14,165,233,.18),transparent);
 }
 /* Blurred strip behind the phone notch / status bar */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;backdrop-filter:blur(14px);background:var(--card)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
-:focus-visible{outline:3px solid var(--a);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
 
 /* ---- Layout ---- */
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
-.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:start}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--gutter)}
+section{padding:var(--section) 0}
+.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--sp-7);align-items:start}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 
 /* ---- Typography ---- */
-h1,h2{letter-spacing:-.02em}
-h2{font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.2;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:34px;max-width:620px}
-.eyebrow{color:var(--pt);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:inline-flex;align-items:center;gap:8px}
-.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--p),var(--a))}
+h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:var(--fs-h1);line-height:1.06;letter-spacing:-.035em;font-weight:800}
+h2{font-size:var(--fs-h2);line-height:1.12;letter-spacing:-.03em;margin-bottom:var(--sp-3)}
+h3{font-size:var(--fs-h3)}
+p{text-wrap:pretty}
+.sub{color:var(--muted);font-size:var(--fs-lg);line-height:1.55;margin-bottom:var(--sp-7);max-width:62ch}
+/* Small uppercase label: used sparingly (two sections and the form step titles) */
+.eyebrow{display:block;color:var(--pt);font-weight:700;font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;margin-bottom:var(--sp-3)}
 .grad{background:linear-gradient(90deg,var(--gp),var(--ga));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nw{white-space:nowrap}   /* keeps "Full-Stack" on one line */
 
-/* ---- Scroll reveal ---- */
-/* Only hidden while JavaScript runs (html.js is set in <head>), so content is never invisible without JS */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.js .rv.in{opacity:1;transform:none}
+/* ---- Motion moments (.mo) ----
+   Two parts of the page move when they first come into view: the "How I work"
+   steps and the case-study flow diagrams (sections.css). Content is visible by
+   default: nav.js adds .rv-wait only to a moment that starts below the screen,
+   and only once the script is running, so nothing stays hidden if JavaScript is
+   off or fails. Keyboard focus inside a waiting moment shows it at once. */
+.rv-now *,.rv-now *::before{transition:none!important}
 
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
+  .rv-wait *,.rv-wait *::before{opacity:1!important;transform:none!important}
 }
+@media print{.rv-wait *,.rv-wait *::before{opacity:1!important;transform:none!important}}
 
 /* ---- Accessibility helpers ---- */
 /* Visible only to screen readers */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* "Skip to main content" — appears when focused with the keyboard */
-.skip{position:fixed;left:12px;top:-100px;z-index:100;padding:10px 16px;border-radius:10px;background:var(--solid);color:var(--text);border:2px solid var(--a);font-weight:600}
+.skip{position:fixed;left:12px;top:-100px;z-index:100;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:var(--r-sm);background:var(--solid);color:var(--text);border:2px solid var(--focus);font-weight:600}
 .skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
 main:focus{outline:none}
 
