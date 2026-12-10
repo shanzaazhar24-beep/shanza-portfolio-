@@ -6,7 +6,7 @@
 (() => {
   /* ---- Social + contact links ---- */
   const SOC = [['gh', 'github', 'GitHub'], ['in', 'linkedin', 'LinkedIn'], ['mail', 'email', 'Email']];
-  $('#soc').replaceChildren(...SOC.map(([i, k, n]) =>
+  $('#soc').prepend(...SOC.map(([i, k, n]) =>
     h('a', { class: 'ib', 'data-cfg': k, href: '#', 'aria-label': n }, icon(i, 20))));
 
   $('#cl').replaceChildren(...[['mail', 'email', 'Email'], ['wa', 'whatsapp', 'WhatsApp'], ['gh', 'github', 'GitHub'], ['in', 'linkedin', 'LinkedIn']]
@@ -14,7 +14,8 @@
       h('span', { class: 'ico', style: { margin: '0' } }, icon(i)),
       n + (k === 'email' ? ': ' + CFG.email : ''))));
 
-  /* Every element with data-cfg="key" gets its URL from CFG[key] */
+  /* Every element with data-cfg="key" gets its URL from CFG[key].
+     A link that is not set in config.js (or is unsafe) is not shown at all. */
   $$('[data-cfg]').forEach(a => {
     const k = a.dataset.cfg, v = CFG[k];
     const url = !v ? ''
@@ -23,44 +24,36 @@
       : safeUrl(v);
     if (url) {
       a.href = url;
+      a.hidden = false;
       if (k !== 'email') { a.target = '_blank'; a.rel = 'noopener'; }
     } else {
-      a.setAttribute('aria-disabled', 'true');   // announced as unavailable
-      a.addEventListener('click', e => { e.preventDefault(); toast('This link has not been added yet.'); });
+      a.hidden = true;
+      a.removeAttribute('href');
     }
   });
 
   /* ---- About highlights ---- */
   $('#hl').replaceChildren(...HL.map(([i, t]) => h('div', { class: 'c' }, icon(i, 20), t)));
 
+  /* ---- Tools (real logos from logos.js, decorative: the name follows) ---- */
+  $('#stack').replaceChildren(...TOOLS.map(([k, label, learning]) => h('li', { class: learning ? 'l' : null },
+    logo(k, 28), h('span', {}, label, learning ? h('small', {}, 'Learning') : null))));
+
   /* ---- Skills ---- */
-  /* Logo badges are decorative (the skill name follows). The initials use white
-     or navy — whichever contrasts more with the brand colour (WCAG AA 4.5:1). */
-  const lum = hex => {
-    const c = hex.replace('#', '');
-    const f = c.length === 3 ? c.split('').map(x => x + x) : c.match(/../g);
-    const [r, g, b] = f.map(x => { const v = parseInt(x, 16) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
-    return .2126 * r + .7152 * g + .0722 * b;
-  };
-  const NAVY = 0.0086;   // luminance of #0F172A
-  const ink = bg => { const L = lum(bg); return 1.05 / (L + .05) >= (L + .05) / (NAVY + .05) ? '#fff' : '#0F172A'; };
-  const badge = n => COL[n]
-    ? h('i', { class: 'lg', 'aria-hidden': 'true', style: { background: COL[n], color: ink(COL[n]) } }, n.replace(/[^A-Z]/g, '').slice(0, 2) || n[0])
-    : icon('tick', 14);
-  $('#sk').replaceChildren(...SK.map(([t, l, x]) => h('div', { class: 'c' },
+  $('#sk').replaceChildren(...SK.map(([t, l]) => h('div', {},
     h('h3', {}, t),
-    h('div', { class: 'tg' }, l.map(n => h('span', { class: x ? 'l' : '' }, badge(n), n))))));
+    h('ul', { class: 'tg' }, l.map(n => h('li', {}, n))))));
 
   /* ---- Services ---- */
-  $('#sv').replaceChildren(...SV.map(([i, t, d]) => h('div', { class: 'c' },
-    h('div', { class: 'ico' }, icon(i)), h('h3', {}, t), h('p', {}, d))));
+  $('#sv').replaceChildren(...SV.map(([i, t, d, ideal, gets]) => h('article', { class: 'c' },
+    h('div', { class: 'ico' }, icon(i)),
+    h('h3', {}, t), h('p', {}, d),
+    h('p', { class: 'ideal' }, h('b', {}, 'Ideal for: '), ideal),
+    h('ul', { class: 'gets', 'aria-label': 'What you get' }, gets.map(g => h('li', {}, icon('tick', 16), g))))));
 
-  /* ---- Process ---- */
-  $('#tl').replaceChildren(...PR.map(([t, d]) => h('div', { class: 'c' }, h('h3', {}, t), h('p', {}, d))));
-
-  /* ---- Why me ---- */
-  $('#wy').replaceChildren(...WY.map(([i, t, d]) => h('div', { class: 'c' },
-    h('div', { class: 'ico' }, icon(i)), h('h3', {}, t), h('p', {}, d))));
+  /* ---- How I work: steps and what to expect ---- */
+  $('#tl').replaceChildren(...PR.map(([t, d]) => h('li', {}, h('h3', {}, t), h('p', {}, d))));
+  $('#wy').replaceChildren(...WY.map(([i, t, d]) => h('li', {}, icon(i, 20), h('div', {}, h('b', {}, t), h('span', {}, d)))));
 
   /* ---- FAQ ---- */
   $('#fq').replaceChildren(...FQ.map(([q, a]) => h('details', {},
@@ -72,6 +65,5 @@
     $('#ts').replaceChildren(...TESTI.map(t => h('figure', { class: 'c' },
       h('blockquote', {}, `“${t.q}”`),
       h('figcaption', { class: 'note' }, h('b', {}, t.n), t.r ? ', ' + t.r : ''))));
-    revealObserver.observe($('#testimonials'));
   }
 })();

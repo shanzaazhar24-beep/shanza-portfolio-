@@ -46,6 +46,27 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   $$('main section').forEach(s => { if (links.some(a => a.dataset.s === s.id)) spy.observe(s); });
 
-  /* Scroll-reveal */
-  $$('.rv').forEach(e => revealObserver.observe(e));
+  /* Phones: show the "Start a project" bar once the hero is scrolled past,
+     and hide it again while the form, contact details or footer are on screen
+     (CSS shows the bar only on phones, up to 520px wide) */
+  const bar = $('#mbar');
+  if (bar && 'IntersectionObserver' in window) {
+    const onScreen = new Set();
+    const watch = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target));
+      bar.classList.toggle('on', onScreen.size === 0);
+    });
+    ['#home', '#start', '#contact', 'footer'].forEach(s => { const el = $(s); if (el) watch.observe(el); });
+  }
+
+  /* Motion moments: How I work steps, case-study diagrams */
+  $$('.mo').forEach(reveal);
+
+  /* Opening a link such as /#faq: the browser jumps before the sections above
+     are filled in by the scripts, so jump again once the page is built */
+  if (location.hash.length > 1) {
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (target) addEventListener('load', () => requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' })), { once: true });
+  }
 })();

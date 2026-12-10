@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio with an inquiry database and admin dashboard | Case study by Shanza</title>
+<meta name="description" content="How Shanza built this portfolio: a five-step inquiry form that saves to Supabase with Row Level Security, a private admin dashboard and automated browser and accessibility tests.">
+<meta name="author" content="Shanza">
+<link rel="canonical" href="https://shanza-portfolio-seven.vercel.app/work/portfolio-website">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shanza">
+<meta property="og:url" content="https://shanza-portfolio-seven.vercel.app/work/portfolio-website">
+<meta property="og:title" content="Portfolio with an inquiry database and admin dashboard | Case study by Shanza">
+<meta property="og:description" content="How Shanza built this portfolio: a five-step inquiry form that saves to Supabase with Row Level Security, a private admin dashboard and automated browser and accessibility tests.">
+<meta property="og:image" content="https://shanza-portfolio-seven.vercel.app/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shanza, full-stack web developer: websites, booking systems and admin dashboards for growing businesses. Built, tested and launched.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<!-- Font: self-hosted Plus Jakarta Sans (assets/fonts, SIL Open Font License). Preloaded so text renders in it straight away. -->
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/sections.css">
+<link rel="stylesheet" href="../assets/css/work.css">
+<!-- Same theme script as index.html (its hash is allowed in vercel.json). Do not edit one without the others. -->
+<script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t})()</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Portfolio with an inquiry database and admin dashboard",
+  "description": "How Shanza built this portfolio: a five-step inquiry form that saves to Supabase with Row Level Security, a private admin dashboard and automated browser and accessibility tests.",
+  "url": "https://shanza-portfolio-seven.vercel.app/work/portfolio-website",
+  "about": ["Supabase", "PostgreSQL", "Row Level Security", "Web accessibility", "Vercel"],
+  "creator": { "@type": "Person", "name": "Shanza", "jobTitle": "Full-Stack Web Developer", "url": "https://shanza-portfolio-seven.vercel.app/" }
+}
+</script>
+<script src="../assets/js/icons.js" defer></script>
+<script src="../assets/js/utils.js" defer></script>
+<script src="../assets/js/theme.js" defer></script>
+<script src="../assets/js/page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="nav"><div class="wrap">
+<a href="../" class="logo" aria-label="Shanza home">Shanza<span>.</span></a>
+<div class="r"><a href="../#projects" class="back">All case studies</a><button class="ib" id="theme" aria-label="Switch to light mode"></button><a href="../#start" class="btn p sm">Start a project</a></div>
+</div></header>
+
+<main class="wrap cs" id="main" tabindex="-1">
+<article>
+<header class="cs-head">
+<p class="cat">Case study · Full-stack web application</p>
+<h1>Portfolio with an inquiry database and admin dashboard</h1>
+<p class="lead">This website. Visitors can send a project inquiry in five short steps; it is stored in a Supabase database that only signed-in admins can read, and managed from a private dashboard.</p>
+<dl class="cs-facts"><div><dt>Role</dt><dd>Design and development</dd></div><div><dt>Type</dt><dd>Full-stack web application</dd></div><div><dt>Stack</dt><dd>HTML, CSS, JavaScript · Supabase (PostgreSQL, Auth) · Vercel</dd></div><div><dt>Status</dt><dd>Live on Vercel</dd></div></dl>
+</header>
+
+<figure class="cs-shot cs-shot-wide"><img src="../assets/img/work/portfolio-home.jpg" alt="The portfolio home page on a desktop screen: headline, two actions and a preview of the admin dashboard" width="1280" height="800" fetchpriority="high"></figure>
+
+<section aria-labelledby="ch-h"><h2 id="ch-h">The challenge</h2>
+<p>A portfolio has to do two jobs: show the work clearly on any screen, and take real project inquiries without losing them or exposing them. It also had to stay simple to run, with no server to maintain.</p></section>
+
+<section aria-labelledby="ap-h"><h2 id="ap-h">The approach</h2>
+<div class="cs-grid">
+<div class="c"><h3>Plain, fast front end</h3><p>HTML, CSS and JavaScript with no framework and no build step. All page text lives in one data file and is always inserted as text, never as HTML.</p></div>
+<div class="c"><h3>Inquiries in Supabase</h3><p>The five-step form validates each step, then saves to a PostgreSQL table. Row Level Security lets visitors add an inquiry but never read one, and the table itself checks the length of every field and the format of the email address.</p></div>
+<div class="c"><h3>A private admin dashboard</h3><p>The <code>/admin</code> page signs in with Supabase Auth. Only accounts on an admin list can read, filter, update or archive inquiries.</p></div>
+<div class="c"><h3>Security by default</h3><p>A strict Content Security Policy blocks inline code, a hidden field catches simple spam bots, and an optional server function (prepared, not yet switched on) adds server-side validation and rate limiting.</p></div>
+</div></section>
+
+<section aria-labelledby="sc-h"><h2 id="sc-h">Screens</h2>
+<div class="cs-gallery">
+<figure class="cs-shot"><img src="../assets/img/work/portfolio-admin.jpg" alt="The admin dashboard with inquiry totals, search, a status filter and a table of fictional sample inquiries" width="1280" height="800" loading="lazy" decoding="async"></figure>
+<figure class="cs-shot cs-shot-phone"><img src="../assets/img/work/portfolio-phone.jpg" alt="The portfolio home page on a phone" width="780" height="1688" loading="lazy" decoding="async"></figure>
+</div></section>
+
+<section aria-labelledby="rs-h"><h2 id="rs-h">Quality checks</h2>
+<ul class="cs-list">
+<li>Automated browser tests (Playwright) cover every form, demo, link and layout from 320px phones to 1440px desktops, in light and dark themes.</li>
+<li>Automated accessibility scans (axe-core, WCAG 2.2 AA) run on the home page, the case studies, the admin page and the 404 page.</li>
+<li>The tests never contact the real database: Supabase is blocked or replaced with a mock in every test.</li>
+<li>The page loads its own self-hosted font and makes no requests to other sites except Supabase when an inquiry is sent.</li>
+</ul></section>
+
+<section aria-labelledby="tr-h"><h2 id="tr-h">Try it</h2>
+<p>The inquiry form is live on the <a class="ul" href="../#start">home page</a>. The <a class="ul" href="../#demo">demos</a> show the same kind of multi-step form, quotation calculator, booking flow and dashboard on sample data.</p></section>
+</article>
+<section class="cs-next" aria-labelledby="next-h">
+<div class="cs-cta">
+<h2 id="next-h">Need something like this?</h2>
+<p>Tell me what you want to build. I reply by email, and once I understand your requirements I send a quote and a realistic timeline.</p>
+<p class="btns"><a href="../#start" class="btn p">Start a project</a><a href="hotel-management-system" class="btn g">Next case study: Hotel Management System</a></p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<div class="cp"><span>© <span id="yr">2026</span> Shanza. Designed &amp; developed by Shanza.</span><a href="../" class="fl-home">Back to the portfolio</a></div>
+</div></footer>
+</body>
+</html>

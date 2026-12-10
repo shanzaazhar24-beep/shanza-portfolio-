@@ -51,7 +51,7 @@ async function addCSS(page, css) {
 async function open(page, url = '/') {
   await page.goto(url);
   await page.evaluate(() => document.fonts.ready);   // web font loaded, so text heights are final
-  await addCSS(page, '.rv{opacity:1!important;transform:none!important}');
+  await addCSS(page, '.rv-wait *,.rv-wait *::before{opacity:1!important;transform:none!important}');
 }
 
 /* Elements that stick out past the edges of the viewport, and the page's scroll width.
