@@ -222,7 +222,8 @@ test.describe('Bug 7: light/dark preference', () => {
   test('a saved choice wins over the device setting and survives reload', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/');
-    await page.click('#theme');   // light → dark, saved
+    await page.click('#theme');
+    await page.click('#theme-dark');   // saved
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -233,7 +234,8 @@ test.describe('Bug 7: light/dark preference', () => {
     await page.goto('/');
     await page.emulateMedia({ colorScheme: 'light' });
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await page.click('#theme');   // visitor picks dark
+    await page.click('#theme');
+    await page.click('#theme-dark');   // visitor picks dark
     await page.emulateMedia({ colorScheme: 'light' });
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.emulateMedia({ colorScheme: 'light' });
@@ -360,10 +362,11 @@ test('Bug 10: content from data/config is rendered as text, unsafe links are ref
   const evil = '<img src=x onerror="window.__xss=1">';
   let data = fs.readFileSync(path.join(root, 'assets/js/data.js'), 'utf8');
   data = data
-    .replace("{t:'Hotel Management System'", `{t:'${evil}Hotel Management System'`)
-    .replace("live:'',gh:'',shot:''}", `live:'javascript:window.__xss=2',gh:'java\\tscript:window.__xss=3',shot:'x" onerror="window.__xss=4'}`)
+    .replace("{t:'Restaurant Website'", `{t:'${evil}Restaurant Website'`)
+    .replace("'Responsive layout'],live:'',gh:'',shot:''}", `'Responsive layout'],live:'javascript:window.__xss=2',gh:'java\\tscript:window.__xss=3',shot:'x" onerror="window.__xss=4'}`)
     .replace("['What types of websites do you develop?'", `['<b id=injected>What types</b> of websites do you develop?'`)
-    .replace("['HTML5','CSS3'", `['<svg onload=window.__xss=5>','HTML5','CSS3'`)
+    .replace("['HTML5','HTML5']", `['HTML5','<svg onload=window.__xss=5>HTML5']`)
+    .replace("'Mobile-first layout'", `'<img src=x onerror=window.__xss=9>Mobile-first layout'`)
     .replace('const TESTI=[];', `const TESTI=[{q:'<script>window.__xss=6<\\/script>Great work',n:'<img src=x onerror=window.__xss=7>',r:'Owner'}];`);
   let cfg = fs.readFileSync(path.join(root, 'assets/js/config.js'), 'utf8');
   cfg = cfg.replace("github: ''", "github: 'javascript:window.__xss=8'").replace("whatsapp: ''", "whatsapp: '+92 300 0000000\"><img src=x onerror=window.__xss=true>'");
@@ -372,17 +375,18 @@ test('Bug 10: content from data/config is rendered as text, unsafe links are ref
 
   const errors = trackErrors(page);
   await open(page);
-  await page.click('#pj [data-i="0"]');   // dialog renders the same data
+  await page.click('#pj [data-i="2"]');   // dialog renders the same data
 
   expect(await page.evaluate(() => window.__xss)).toBeUndefined();
   expect(await page.locator('img[src="x"], #injected, svg[onload]').count()).toBe(0);
-  await expect(page.locator('#pj article').first().locator('h3')).toHaveText(evil + 'Hotel Management System');
-  await expect(page.locator('#mt')).toHaveText(evil + 'Hotel Management System');
+  await expect(page.locator('#pj article').first().locator('h3')).toHaveText(evil + 'Restaurant Website');
+  await expect(page.locator('#mt')).toHaveText(evil + 'Restaurant Website');
   await expect(page.locator('#ts figure')).toContainText('<script>window.__xss=6</script>Great work');
-  // javascript: links refused → disabled placeholders; the screenshot URL is only ever an inert src
+  // javascript: links refused → left out; the screenshot URL is only ever an inert src
   const first = page.locator('#pj article').first();
-  await expect(first.locator('a[href^="javascript"]')).toHaveCount(0);
-  await expect(first.locator('span.off')).toHaveCount(2);
+  await expect(first.locator('a')).toHaveCount(0);
+  await expect(first.locator('img')).toHaveCount(1);
+  expect(await first.locator('img').evaluate(i => i.getAttributeNames().sort())).toEqual(['alt', 'height', 'loading', 'src', 'width']);
   expect(await page.locator('a[href^="javascript"]').count()).toBe(0);
   // WhatsApp number reduced to digits only
   await expect(page.locator('#cl a[data-cfg="whatsapp"]')).toHaveAttribute('href', 'https://wa.me/923000000000');

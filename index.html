@@ -3,37 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shanza | Full-Stack Web Developer</title>
-<meta name="description" content="Shanza – Full-Stack Web Developer building responsive websites, WordPress sites, management systems and custom forms with Supabase, GitHub and Vercel.">
+<title>Shanza | Freelance Full-Stack Developer — Websites, Booking &amp; Management Systems</title>
+<meta name="description" content="Freelance full-stack developer: business websites, WordPress, booking systems and admin dashboards, built with Supabase and launched on Vercel.">
+<link rel="canonical" href="https://shanza-portfolio-seven.vercel.app/">
 <meta name="author" content="Shanza">
-<!-- Social sharing previews (WhatsApp, LinkedIn, Facebook, X).
-     After deployment: add <link rel="canonical"> and og:url with the live address,
-     and make og:image / twitter:image absolute (https://YOUR-DOMAIN/assets/img/og-image.png). -->
+<!-- Social sharing previews (WhatsApp, LinkedIn, Facebook, X). The address is the live Vercel URL;
+     if the site moves to its own domain, update it here, in work/*.html, sitemap.xml and robots.txt
+     (see docs/CONTENT.md). -->
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://shanza-portfolio-seven.vercel.app/">
 <meta property="og:site_name" content="Shanza">
-<meta property="og:title" content="Shanza | Full-Stack Web Developer">
-<meta property="og:description" content="Modern websites, custom web applications, management systems and interactive forms for growing businesses.">
-<meta property="og:image" content="assets/img/og-image.png">
+<meta property="og:title" content="Shanza | Freelance Full-Stack Web Developer">
+<meta property="og:description" content="Websites, booking systems and admin dashboards for growing businesses: planned, built, tested and launched on Vercel.">
+<meta property="og:image" content="https://shanza-portfolio-seven.vercel.app/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Shanza — Full-Stack Web Developer. Turning Ideas Into Powerful Digital Experiences.">
+<meta property="og:image:alt" content="Shanza, full-stack web developer: websites, booking systems and admin dashboards for growing businesses. Built, tested and launched.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Shanza | Full-Stack Web Developer">
-<meta name="twitter:description" content="Modern websites, custom web applications, management systems and interactive forms for growing businesses.">
-<meta name="twitter:image" content="assets/img/og-image.png">
+<meta name="twitter:title" content="Shanza | Freelance Full-Stack Web Developer">
+<meta name="twitter:description" content="Websites, booking systems and admin dashboards for growing businesses: planned, built, tested and launched on Vercel.">
+<meta name="twitter:image" content="https://shanza-portfolio-seven.vercel.app/assets/img/og-image.png">
 <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<!-- Fonts: open the connections early, then load the stylesheet -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<!-- Font: self-hosted Plus Jakarta Sans (assets/fonts, SIL Open Font License). Preloaded so text renders in it straight away. -->
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/sections.css">
-<!-- Before the page paints: mark that JavaScript runs (enables the scroll-reveal) and apply the theme
+<!-- Before the page paints: mark that JavaScript runs (enables the motion moments) and apply the theme
      (saved choice first, otherwise the device's light/dark setting). If you edit this line, update its
      sha256 hash in vercel.json (Content-Security-Policy). -->
 <script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t})()</script>
@@ -41,11 +41,25 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Shanza",
-  "jobTitle": "Full-Stack Web Developer",
-  "description": "Full-Stack Web Developer building responsive websites, WordPress sites, management systems and custom forms with Supabase, GitHub and Vercel.",
-  "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Responsive Web Design", "WordPress", "Supabase", "PostgreSQL", "Git", "GitHub", "Vercel"]
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://shanza-portfolio-seven.vercel.app/#person",
+      "name": "Shanza",
+      "jobTitle": "Full-Stack Web Developer",
+      "url": "https://shanza-portfolio-seven.vercel.app/",
+      "description": "Freelance full-stack web developer building business websites, WordPress sites, booking systems, quotation calculators and admin dashboards with Supabase, GitHub and Vercel.",
+      "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Responsive Web Design", "WordPress", "Supabase", "PostgreSQL", "Git", "GitHub", "Vercel"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://shanza-portfolio-seven.vercel.app/#website",
+      "url": "https://shanza-portfolio-seven.vercel.app/",
+      "name": "Shanza",
+      "inLanguage": "en",
+      "author": { "@id": "https://shanza-portfolio-seven.vercel.app/#person" }
+    }
+  ]
 }
 </script>
 <!-- Scripts run in this order after the HTML is parsed (defer) -->
@@ -53,6 +67,7 @@
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/icons.js" defer></script>
 <script src="assets/js/utils.js" defer></script>
+<script src="assets/js/logos.js" defer></script>
 <script src="assets/js/api.js" defer></script>
 <script src="assets/js/theme.js" defer></script>
 <script src="assets/js/nav.js" defer></script>
@@ -70,58 +85,107 @@
 <header class="nav"><div class="wrap">
 <a href="#home" class="logo" aria-label="Shanza home">Shanza<span>.</span></a>
 <nav aria-label="Main"><ul id="menu">
-<li><a href="#home" data-s="home">Home</a></li><li><a href="#about" data-s="about">About</a></li><li><a href="#skills" data-s="skills">Skills</a></li><li><a href="#services" data-s="services">Services</a></li><li><a href="#projects" data-s="projects">Projects</a></li><li><a href="#contact" data-s="contact">Contact</a></li><li class="m-only"><a href="#start" class="btn p sm">Hire Me</a></li></ul></nav>
-<div class="r"><button class="ib" id="theme" aria-label="Switch to light mode"></button><a href="#start" class="btn p sm hire">Hire Me</a><button class="ib" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"></button></div>
+<li><a href="#home" data-s="home">Home</a></li><li><a href="#about" data-s="about">About</a></li><li><a href="#skills" data-s="skills">Skills</a></li><li><a href="#services" data-s="services">Services</a></li><li><a href="#projects" data-s="projects">Projects</a></li><li><a href="#start" data-s="start">Contact</a></li><li class="m-only"><a href="#start" class="btn p sm">Start a project</a></li></ul></nav>
+<div class="r"><button class="ib" id="theme" aria-label="Switch to light mode"></button><a href="#start" class="btn p sm hire">Start a project</a><button class="ib" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"></button></div>
 </div></header>
 
 <main class="wrap" id="main" tabindex="-1">
 <noscript><p class="note nojs">Some sections (skills, projects, demos and forms) need JavaScript. Please enable it to see everything.</p></noscript>
 <section id="home" class="hero">
-<div>
-<span class="badge"><i></i>Available for Freelance Projects</span>
-<h1>Hi, I’m Shanza — <span class="grad">Full-Stack Web Developer</span></h1>
-<p class="tag">Turning Ideas Into Powerful Digital Experiences.</p>
-<p class="d">I build modern, responsive websites, custom web applications, intelligent management systems, and interactive forms that help businesses grow and simplify their operations.</p>
-<div class="btns"><a href="#projects" class="btn p">Explore My Work</a><a class="btn g" data-cfg="cv" href="#">Download CV</a><a href="#start" class="btn g">Let’s Work Together</a></div>
-<div class="soc" id="soc"></div>
+<div class="hero-copy">
+<p class="who e1"><span class="dot" aria-hidden="true"></span>Shanza · Full-stack web developer · Available for freelance projects</p>
+<h1 class="e2">Websites, booking systems and <span class="grad">admin dashboards</span> for growing businesses</h1>
+<p class="d e3">I build the pages your customers use, the Supabase database behind them and the dashboard you run it all from, then launch it on Vercel.</p>
+<div class="btns e4"><a href="#projects" class="btn p">View case studies</a><a href="#start" class="btn g">Start a project</a></div>
+<ul class="facts e5">
+<li>Inquiries on this site go straight to a Supabase database</li>
+<li>WordPress when you want to edit pages yourself</li>
+<li>Code on GitHub, hosting on Vercel</li>
+</ul>
+<div class="soc e5" id="soc"><a class="cv" data-cfg="cv" href="#" hidden>Download CV</a></div>
 </div>
-<div class="vis">
-<div class="pf"><div class="in">
-<!-- To add your photo, replace the placeholder circle below with: <img class="photo" src="assets/img/profile.webp" alt="Shanza" width="150" height="150"> -->
-<div class="av"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-<b>Shanza</b><small>Full-Stack Web Developer</small>
-</div></div>
+<!-- Hero visual: a static preview of this site's real admin dashboard (/admin), filled with the
+     demo's fictional sample records. To add a portrait photo, see docs/CONTENT.md. -->
+<div class="vis e3" role="img" aria-label="Preview of the private admin dashboard this site uses to manage project inquiries, shown with sample records">
+<div class="app" aria-hidden="true">
+<div class="app-bar"><i></i><i></i><i></i><span>/admin · Project inquiries</span></div>
+<div class="app-body">
+<div class="app-stats"><div><small>Total</small><b>8</b></div><div><small>New</small><b>3</b></div><div><small>Pending</small><b>3</b></div><div><small>Completed</small><b>2</b></div></div>
+<div class="app-tools"><span class="app-in">Search name, email, company…</span><span class="app-in app-sel">All statuses</span></div>
+<table class="app-tbl"><thead><tr><th>Received</th><th>Name</th><th class="opt">Project type</th><th>Status</th></tr></thead><tbody>
+<tr><td>20 Nov</td><td>Sample Salon</td><td class="opt">Booking System</td><td><span class="st pending">pending</span></td></tr>
+<tr><td>18 Nov</td><td>Example Traders</td><td class="opt">Quotation Calculator</td><td><span class="st new">new</span></td></tr>
+<tr><td>14 Nov</td><td>Sample Resort</td><td class="opt">Management System</td><td><span class="st new">new</span></td></tr>
+<tr><td>10 Nov</td><td>Test Academy</td><td class="opt">WordPress Website</td><td><span class="st pending">pending</span></td></tr>
+<tr><td>2 Nov</td><td>Demo Cafe</td><td class="opt">Business Website</td><td><span class="st new">new</span></td></tr>
+</tbody></table>
+</div>
+</div>
 </div>
 </section>
 
-<section id="about" class="about rv">
-<p class="eyebrow">About Me</p><h2>Who I am</h2><p class="sub">Developer, problem solver and lifelong learner.</p>
+<section id="about" class="about">
+<h2>About Shanza</h2><p class="sub">A full-stack web developer building websites and business systems, from the first layout to the live site.</p>
 <div class="g2"><div>
-<p>I am a Full-Stack Web Developer passionate about transforming ideas into modern, responsive, and functional digital experiences. I specialize in developing professional business websites, custom web applications, and database-driven management systems tailored to business needs.</p>
-<p>My expertise includes WordPress development, custom front-end development using HTML, CSS, and JavaScript, and back-end integration using Supabase. I build dynamic solutions such as hotel management systems, booking platforms, quotation systems, custom forms, and multi-step forms, complete with user authentication, database integration, and admin dashboards.</p>
-<p>I use GitHub for version control and Vercel for seamless deployment. My focus is on delivering clean, scalable, user-friendly, and performance-driven digital solutions that help businesses grow and simplify their operations.</p>
+<p>I build business websites, custom web applications and database-driven management systems, each one planned around how the business works.</p>
+<p>On the front end I write HTML, CSS and JavaScript, and use WordPress when a client wants to edit pages themselves. On the back end I use Supabase and PostgreSQL for login, data storage and admin dashboards. My projects include a hotel management system and a quotation calculator with an admin view; the booking system and multi-step form further down this page are working demos.</p>
+<p>Code is kept in GitHub and published on Vercel, so every change is tracked and can be undone. This portfolio is built the same way: inquiries are stored in Supabase, read in a private admin dashboard, and the site is checked by automated browser tests.</p>
 </div><div class="hl" id="hl"></div></div>
 </section>
 
-<section id="skills" class="rv">
-<p class="eyebrow">Tech Stack</p><h2>Technical Skills</h2><p class="sub">Established skills are solid; dashed tags are what I’m currently learning.</p>
-<div class="g3 sk" id="sk"></div>
+<section id="skills">
+<h2>Tools and technologies</h2><p class="sub">The tools I build and launch with. React.js and Node.js are what I’m learning next.</p>
+<ul class="stack" id="stack"></ul>
+<div class="skg" id="sk"></div>
 </section>
 
-<section id="services" class="rv">
-<p class="eyebrow">Services</p><h2>What I Can Build for You</h2><p class="sub">Business solutions that save time, reduce errors and help you grow.</p>
-<div class="g3" id="sv"></div>
+<section id="services">
+<h2>Websites, web apps and business systems</h2><p class="sub">Five kinds of project, from a single business website to a complete management system. Every one is responsive and launched on Vercel with GitHub version control.</p>
+<div class="svc" id="sv"></div>
 </section>
 
-<section id="projects" class="rv">
-<p class="eyebrow">Portfolio</p><h2>Featured Projects</h2><p class="sub">A selection of websites and systems I have built.</p>
-<div class="fl" id="fl" role="group" aria-label="Filter projects"></div>
+<section id="projects">
+<h2>Case studies</h2><p class="sub">How three projects were planned and built: the problem, the approach and what each one does.</p>
+<div class="cases">
+<article class="case case-lead">
+<div class="case-media shot-frame"><img src="assets/img/work/portfolio-home.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+<div class="case-body">
+<p class="cat">Full-stack web application · This website</p>
+<h3><a href="work/portfolio-website">Portfolio with an inquiry database and admin dashboard</a></h3>
+<p>The site you are on: a five-step inquiry form that saves to Supabase, a private admin dashboard behind a sign-in, and automated browser and accessibility tests.</p>
+<div class="tg"><span>HTML, CSS, JavaScript</span><span>Supabase</span><span>PostgreSQL</span><span>Vercel</span></div>
+<span class="more" aria-hidden="true">Read the case study</span>
+</div>
+</article>
+<article class="case">
+<div class="case-media flow mo" aria-hidden="true"><span class="node">User login</span><span class="node">Bookings and rooms</span><span class="node hub">Supabase database</span><span class="node">Admin dashboard</span></div>
+<div class="case-body">
+<p class="cat">Full-stack application · Management system</p>
+<h3><a href="work/hotel-management-system">Hotel Management System</a></h3>
+<p>Bookings, rooms and hotel records in one secure admin panel instead of paper and spreadsheets.</p>
+<div class="tg"><span>Supabase</span><span>GitHub</span><span>Vercel</span></div>
+<span class="more" aria-hidden="true">Read the case study</span>
+</div>
+</article>
+<article class="case">
+<div class="case-media flow mo" aria-hidden="true"><span class="node">Customer</span><span class="node">Multi-step form</span><span class="node hub">Instant price estimate</span><span class="node">Admin dashboard</span></div>
+<div class="case-body">
+<p class="cat">Full-stack application · Forms and calculators</p>
+<h3><a href="work/quotation-calculator">Quotation Calculator</a></h3>
+<p>A guided form that prices windows and doors instantly, so customers no longer wait for a manual quotation.</p>
+<div class="tg"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+<span class="more" aria-hidden="true">Read the case study</span>
+</div>
+</article>
+</div>
+<h3 class="more-h" id="more-work">More work</h3>
+<div class="fl" id="fl" role="group" aria-label="Filter more work"></div>
 <p class="sr-only" id="pjn" aria-live="polite"></p>
-<div class="g3" id="pj"></div>
+<div class="g3 pj" id="pj"></div>
 </section>
 
-<section id="demo" class="rv">
-<p class="eyebrow">Live Demos</p><h2>Experience My Work</h2><p class="sub">Four working demos you can try right now. They use fictional sample data, nothing is saved, and no personal information is sent anywhere.</p>
+<section id="demo">
+<p class="eyebrow">Live demos</p><h2>Try four working demos</h2><p class="sub">A multi-step form, a quotation calculator, a booking system and an admin dashboard. They run on sample data, and nothing you type is saved or sent.</p>
 <div class="fl" id="dt" role="tablist" aria-label="Demos"><button class="on" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" data-t="0">Multi-Step Form</button><button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" data-t="1">Quotation Calculator</button><button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-t="2">Booking System</button><button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-t="3">Admin Dashboard</button></div>
 <div class="dpn" data-p="0" id="panel-0" role="tabpanel" aria-labelledby="tab-0"><div class="c dp w-760">
 <ol class="pg" id="a1p" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
@@ -165,29 +229,26 @@
 </div></div>
 </section>
 
-<section id="testimonials" class="rv" hidden>
-<p class="eyebrow">Testimonials</p><h2>Client Feedback</h2><p class="sub">What clients say about working with me.</p>
+<section id="testimonials" hidden>
+<h2>Client feedback</h2><p class="sub">What clients say about working with me.</p>
 <div class="g3" id="ts"></div>
 </section>
 
-<section id="process" class="rv">
-<p class="eyebrow">Process</p><h2>My Development Process</h2><p class="sub">A clear path from idea to launch.</p>
-<div class="tl" id="tl"></div>
+<section id="process">
+<h2>How I work</h2><p class="sub">Six steps from the first conversation to launch, and what you can expect at every one of them.</p>
+<div class="how"><ol class="steps mo" id="tl"></ol>
+<div class="expect"><h3>What you can expect</h3><ul id="wy"></ul></div></div>
 </section>
 
-<section id="why" class="rv">
-<p class="eyebrow">Why Me</p><h2>Why Work With Me</h2><p class="sub">What you can expect on every project.</p>
-<div class="g3" id="wy"></div>
-</section>
-
-<section id="faq" class="rv">
-<p class="eyebrow">FAQ</p><h2>Frequently Asked Questions</h2><p class="sub">Quick answers before we talk.</p>
+<section id="faq">
+<h2>Frequently asked questions</h2><p class="sub">Short answers about scope, timelines, cost and hosting.</p>
 <div class="w-780" id="fq"></div>
 </section>
 
-<section id="start" class="rv">
-<p class="eyebrow">Start a Project</p><h2>Tell me about your project</h2><p class="sub">Five quick steps. I will review your inquiry and reply by email.</p>
-<div class="c fm w-760">
+<section id="start">
+<p class="eyebrow">Start a project</p><h2>Tell me about your project</h2><p class="sub">Five quick steps. I will review your inquiry and reply by email.</p>
+<div class="start">
+<div class="c fm">
 <ol id="prog" class="pg" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li><li></li></ol>
 <form id="pf" novalidate>
 <fieldset><legend class="eyebrow" tabindex="-1">Step 1<span class="sr-only"> of 5</span> · Personal information</legend>
@@ -202,7 +263,7 @@
 <label for="feat">Required features</label><textarea id="feat" class="h-70"></textarea>
 <label for="url">Existing website URL (optional)</label><input id="url" type="url" placeholder="https://"></fieldset>
 <fieldset hidden><legend class="eyebrow" tabindex="-1">Step 4<span class="sr-only"> of 5</span> · Budget &amp; timeline</legend>
-<label for="budget">Estimated budget *</label><select id="budget" required><option value="">Select…</option><option>Not sure yet</option><option>Under PKR 50,000</option><option>PKR 50,000 – 150,000</option><option>PKR 150,000 – 300,000</option><option>Above PKR 300,000</option></select>
+<label for="budget">Estimated budget *</label><p class="hint" id="budget-hint">Ranges are in Pakistani rupees (PKR). Outside Pakistan? Choose the closest range or “Not sure yet”.</p><select id="budget" required aria-describedby="budget-hint"><option value="">Select…</option><option>Not sure yet</option><option>Under PKR 50,000</option><option>PKR 50,000 – 150,000</option><option>PKR 150,000 – 300,000</option><option>Above PKR 300,000</option></select>
 <label for="date">Preferred completion date</label><input id="date" type="date">
 <div class="opts mt-12"><label><input type="checkbox" id="flex"> My timeline is flexible</label></div></fieldset>
 <fieldset hidden><legend class="eyebrow" tabindex="-1">Step 5<span class="sr-only"> of 5</span> · Review &amp; submit</legend><div class="sum" id="rv"></div></fieldset>
@@ -210,22 +271,34 @@
 <div class="nav2"><button type="button" class="btn g" id="bk" hidden>Previous</button><span></span>
 <button type="button" class="btn p" id="nx">Next</button><button type="submit" class="btn p" id="sb" hidden>Submit Inquiry</button></div>
 </form>
-<div id="ok" hidden><h3 tabindex="-1">Thank you!</h3><p class="note text-lg">Your inquiry was received. I will get back to you by email.</p></div>
+<div id="ok" hidden><h3 tabindex="-1">Thank you! Your inquiry was received.</h3><p class="text-lg">I will read your answers and reply by email. Once I understand your requirements, I will send a quote and a realistic timeline.</p>
+<p class="btns"><a href="#projects" class="btn g">See the case studies</a><a class="btn g" data-cfg="email" hidden>Email me directly</a></p></div>
+</div>
+<aside class="after" aria-labelledby="next-h">
+<h3 id="next-h">What happens next</h3>
+<ol class="next">
+<li><b>I read your inquiry</b><span>I review your answers and reply by email.</span></li>
+<li><b>We agree the scope</b><span>Once I understand your requirements, I send a quote and a realistic timeline.</span></li>
+<li><b>I build, test and launch</b><span>On Vercel, with GitHub version control, so every change is tracked.</span></li>
+</ol>
+<div id="contact" class="reach">
+<h3>Contact details</h3>
+<p>Available for freelance projects. Email is the quickest way to reach me.</p>
+<div id="cl"></div>
+</div>
+</aside>
 </div>
 </section>
 
-<section id="contact" class="rv">
-<p class="eyebrow">Contact</p><h2>Let’s talk</h2><p class="sub">Open for freelance projects. Reach me through any channel below.</p>
-<div class="ct"><div class="c" id="cl"></div><div class="c"><h3 class="mb-8">Freelance availability</h3><p>I am currently available for new projects: business websites, WordPress, management systems and custom forms.</p><p class="my-14"><a href="#start" class="btn p">Start a Project</a></p></div></div>
-</section>
 </main>
 
 <footer><div class="wrap">
 <div class="ft"><div><a href="#home" class="logo">Shanza<span>.</span></a><p>Full-Stack Web Developer creating modern websites, web apps and management systems for growing businesses.</p></div>
-<nav class="fn" aria-label="Footer"><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></div>
+<nav class="fn" aria-label="Footer"><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#faq">FAQ</a><a href="#start">Contact</a></nav></div>
 <div class="cp"><span>© <span id="yr"></span> Shanza. Designed &amp; Developed by Shanza.</span><button class="ib" id="top" aria-label="Back to top"></button></div>
 </div></footer>
 
+<div class="mbar" id="mbar"><a href="#start" class="btn p">Start a project</a></div>
 <dialog id="md" aria-labelledby="mt"><div id="mb"></div><div class="mt-20"><button class="btn p sm" id="mc">Close</button></div></dialog>
 <div id="toast" role="status"></div>
 

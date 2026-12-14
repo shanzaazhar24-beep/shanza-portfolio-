@@ -1,11 +1,12 @@
 // SEO and performance checks for the static site.
 const { test, expect } = require('./helpers');   // isolated from the real Supabase project
 const { trackErrors } = require('./helpers');
+const SITE = 'https://shanza-portfolio-seven.vercel.app';   // live address used in canonical and share tags
 
 test.describe('SEO', () => {
   test('title, description and one h1', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle('Shanza | Full-Stack Web Developer');
+    await expect(page).toHaveTitle('Shanza | Freelance Full-Stack Developer — Websites, Booking & Management Systems');
     const desc = await page.locator('meta[name="description"]').getAttribute('content');
     expect(desc.length).toBeGreaterThan(70);
     expect(desc.length).toBeLessThanOrEqual(160);
@@ -22,8 +23,13 @@ test.describe('SEO', () => {
       expect(await meta(sel), sel).toBeTruthy();
     }
     expect(await meta('meta[name="twitter:card"]')).toBe('summary_large_image');
+    // absolute addresses on the live site (share previews need them), served from this folder
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', SITE + '/');
+    expect(await meta('meta[property="og:url"]')).toBe(SITE + '/');
     for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
-      const res = await request.get('/' + (await meta(sel)));
+      const url = await meta(sel);
+      expect(url, sel).toBe(SITE + '/assets/img/og-image.png');
+      const res = await request.get(new URL(url).pathname);
       expect(res.status(), sel).toBe(200);
       expect(res.headers()['content-type']).toContain('image/png');
     }
@@ -43,13 +49,26 @@ test.describe('SEO', () => {
     for (const icon of manifest.icons) expect((await request.get('/' + icon.src)).status(), icon.src).toBe(200);
   });
 
-  test('structured data is valid JSON-LD describing the person', async ({ page }) => {
+  test('structured data is valid JSON-LD describing the person and the site', async ({ page }) => {
     await page.goto('/');
     const json = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     expect(json['@context']).toBe('https://schema.org');
-    expect(json['@type']).toBe('Person');
-    expect(json.name).toBe('Shanza');
-    expect(json.jobTitle).toBe('Full-Stack Web Developer');
+    const person = json['@graph'].find(x => x['@type'] === 'Person');
+    const site = json['@graph'].find(x => x['@type'] === 'WebSite');
+    expect(person.name).toBe('Shanza');
+    expect(person.jobTitle).toBe('Full-Stack Web Developer');
+    expect(person.url).toBe(SITE + '/');
+    expect(site.url).toBe(SITE + '/');
+    expect(site.author['@id']).toBe(person['@id']);
+  });
+
+  test('sitemap lists the home page and the case studies, and robots.txt points to it', async ({ request }) => {
+    const xml = await (await request.get('/sitemap.xml')).text();
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+    expect(locs).toEqual([SITE + '/', SITE + '/work/portfolio-website', SITE + '/work/hotel-management-system', SITE + '/work/quotation-calculator']);
+    for (const loc of locs) expect((await request.get(new URL(loc).pathname)).status(), loc).toBe(200);
+    expect(xml).not.toContain('/admin');
+    expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: ' + SITE + '/sitemap.xml');
   });
 
   test('robots.txt allows crawling; unknown pages get the 404 page with noindex', async ({ page, request }) => {
@@ -83,11 +102,36 @@ test.describe('Performance', () => {
     }
   });
 
-  test('scripts never block rendering; fonts connect early', async ({ page }) => {
+  test('scripts never block rendering; the self-hosted font is preloaded', async ({ page }) => {
     await page.goto('/');
     const blocking = await page.locator('script[src]:not([defer]):not([async])').count();
     expect(blocking).toBe(0);
-    await expect(page.locator('link[rel="preconnect"][href="https://fonts.gstatic.com"]')).toHaveAttribute('crossorigin', '');
+    const preload = page.locator('link[rel="preload"][as="font"]');
+    await expect(preload).toHaveAttribute('href', 'assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2');
+    await expect(preload).toHaveAttribute('crossorigin', '');
+  });
+
+  // Phase 2.1: fonts come from the site itself (no third-party requests, works under a strict CSP)
+  for (const url of ['/', '/missing-page', '/admin']) {
+    test(`${url} uses the self-hosted Plus Jakarta Sans and contacts no font service`, async ({ page }) => {
+      const external = [];
+      page.on('request', r => { if (!r.url().startsWith('http://localhost')) external.push(r.url()); });
+      const fontFiles = [];
+      page.on('response', r => { if (r.request().resourceType() === 'font') fontFiles.push([r.url().replace(/^http:\/\/[^/]+/, ''), r.status()]); });
+      await page.goto(url, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => document.fonts.check('700 16px "Plus Jakarta Sans"'))).toBe(true);
+      expect(await page.evaluate(() => [...document.fonts].some(f => f.family.replace(/"/g, '') === 'Plus Jakarta Sans' && f.status === 'loaded'))).toBe(true);
+      expect(fontFiles).toContainEqual(['/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2', 200]);
+      expect(external.filter(u => /font/i.test(u))).toEqual([]);
+      expect(await page.locator('link[href*="fonts.googleapis"], link[href*="fonts.gstatic"]').count()).toBe(0);
+    });
+  }
+
+  test('font licence ships with the font files', async ({ request }) => {
+    const licence = await (await request.get('/assets/fonts/OFL.txt')).text();
+    expect(licence).toContain('SIL Open Font License, Version 1.1');
+    expect(licence).toContain('Plus Jakarta Sans');
   });
 
   test('first-party page weight stays small (< 150 KB uncompressed, excluding the share image)', async ({ page }) => {

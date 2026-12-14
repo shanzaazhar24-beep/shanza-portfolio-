@@ -106,7 +106,44 @@ function rows(el, L) {
   });
 }
 
-/* Fade sections in as they scroll into view (elements with class .rv) */
-const revealObserver = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); }
-}), { threshold: .08 });
+/* ---- Motion moments (elements with class .mo) ---------------------------
+   Content is visible by default. reveal(el) marks a moment as waiting (.rv-wait)
+   only when it starts below the screen and this script is running; its parts
+   animate in when it scrolls into view (CSS in sections.css). If JavaScript is
+   off or fails before this point, nothing is hidden. Keyboard focus inside a
+   waiting moment shows it at once. */
+const showSection = (el, now) => {
+  if (now) el.classList.add('rv-now');   // no fade: focus must be visible immediately
+  el.classList.remove('rv-wait');
+  el.classList.add('in');
+  if (revealObserver) revealObserver.unobserve(el);
+};
+const revealObserver = 'IntersectionObserver' in window
+  ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) showSection(e.target); }), { threshold: .3 })
+  : null;
+/* Safety net: should the observer never report (an old or unusual browser),
+   a waiting moment is shown anyway once it scrolls onto the screen */
+const waiting = new Set();
+let checkQueued = false;
+const checkWaiting = () => {
+  checkQueued = false;
+  waiting.forEach(el => {
+    if (!el.classList.contains('rv-wait')) { waiting.delete(el); return; }
+    if (el.getBoundingClientRect().top < innerHeight * .85) { showSection(el); waiting.delete(el); }
+  });
+  if (!waiting.size) removeEventListener('scroll', queueCheck);
+};
+const queueCheck = () => { if (!checkQueued) { checkQueued = true; setTimeout(checkWaiting, 400); } };
+function reveal(el) {
+  if (!el || !revealObserver) return;
+  if (el.getBoundingClientRect().top > innerHeight) {
+    el.classList.add('rv-wait');
+    if (!waiting.size) addEventListener('scroll', queueCheck, { passive: true });
+    waiting.add(el);
+  }
+  revealObserver.observe(el);
+}
+document.addEventListener('focusin', e => {
+  const s = e.target.closest && e.target.closest('.rv-wait');
+  if (s) showSection(s, true);
+});

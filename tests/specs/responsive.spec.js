@@ -31,7 +31,9 @@ for (const theme of ['dark', 'light']) {
       if (width <= 860) {
         await expect(page.locator('#burger')).toBeVisible();
         await expect(page.locator('#menu')).toBeHidden();
-        await expect(page.locator('.hire')).toBeHidden();
+        // phones use the bottom bar instead; tablets keep the header button
+        if (width <= 520) await expect(page.locator('.hire')).toBeHidden();
+        else await expect(page.locator('.hire')).toBeVisible();
       } else {
         await expect(page.locator('#burger')).toBeHidden();
         await expect(page.locator('#menu')).toBeVisible();
@@ -52,7 +54,7 @@ for (const theme of ['dark', 'light']) {
       await expectNoOverflow(page, 'FAQ open');
 
       /* Project dialog */
-      await page.locator('#pj [data-i="0"]').click();
+      await page.locator('#pj [data-i]').first().click();
       const box = await page.locator('#md').boundingBox();
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThanOrEqual(width);

@@ -1,0 +1,56 @@
+/* ==========================================================================
+   work.css — case-study pages (work/*.html). Loaded after the shared CSS.
+   ========================================================================== */
+.nav .back{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font-size:.9375rem;font-weight:500;color:var(--muted);transition:color .2s,background-color .2s}
+.nav .back:hover{color:var(--pt);background:rgba(var(--pr),.1)}
+
+.cs{padding-bottom:var(--sp-8)}
+.cs section{padding:var(--sp-7) 0 0}
+.cs h2{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);margin-bottom:var(--sp-4)}
+.cs section > p{color:var(--muted);font-size:1.0625rem;line-height:1.7;max-width:68ch}
+.cs section > p + *{margin-top:var(--sp-5)}
+
+.cs-head{padding:clamp(40px,6vw,88px) 0 var(--sp-6);max-width:900px}
+.cs-head h1{font-size:clamp(2.25rem,1.4rem + 3vw,3.5rem);margin:var(--sp-3) 0 var(--sp-4)}
+.cs-head .lead{font-size:var(--fs-lg);color:var(--muted);line-height:1.6;max-width:62ch}
+.cs-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:var(--sp-6);border-top:1px solid var(--line)}
+.cs-facts div{padding:var(--sp-4) var(--sp-4) var(--sp-4) 0;border-bottom:1px solid var(--line)}
+.cs-facts dt{font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--at);margin-bottom:4px}
+.cs-facts dd{font-weight:600;font-size:.9375rem}
+
+.cs-shot{margin:0;border-radius:var(--r-lg);border:1px solid var(--line);overflow:hidden;background:var(--bg);box-shadow:var(--sh-2)}
+.cs-shot img{display:block;width:100%;height:auto}
+.cs-shot-wide{margin-top:var(--sp-4)}
+.cs-gallery{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:20px;align-items:center}
+.cs-shot-phone{width:100%;max-width:280px;justify-self:center;border-radius:28px}
+
+.cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cs-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cs-list{list-style:none;display:grid;gap:var(--sp-3);max-width:72ch}
+.cs-list li{position:relative;padding-left:28px;color:var(--muted);line-height:1.65}
+.cs-list li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:16px;border-radius:50%;background:rgba(var(--ar),.18);box-shadow:inset 0 0 0 5px var(--surface),inset 0 0 0 16px var(--a)}
+
+.flow-lg{border-radius:var(--r-lg);border:1px solid var(--line);min-height:220px;padding:44px clamp(20px,4vw,56px);gap:32px}
+.flow-lg .node{min-height:92px;font-size:.9375rem}
+.flow-lg .node+.node::before{width:32px}
+
+.ul{color:var(--pt);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.ul:hover{text-decoration-thickness:2px}
+
+.cs-next{padding-top:var(--sp-8)!important}
+.cs-cta{border-radius:var(--r-lg);padding:clamp(28px,4vw,48px);border:1px solid var(--line);background:radial-gradient(70% 120% at 100% 0%,rgba(var(--ar),.14),transparent),radial-gradient(70% 120% at 0% 100%,rgba(var(--pr),.14),transparent),var(--surface)}
+.cs-cta h2{margin-bottom:var(--sp-2)}
+.cs-cta p{color:var(--muted);max-width:60ch}
+.cs-cta .btns{margin:var(--sp-5) 0 0}
+footer{padding:var(--sp-5) 0}
+footer .cp:first-child{margin-top:0;padding-top:0;border-top:0}
+footer .fl-home{display:inline-flex;align-items:center;min-height:44px;color:var(--pt);font-weight:600}
+
+@media(max-width:860px){
+  .cs-grid,.cs-grid-3,.cs-gallery{grid-template-columns:1fr}
+  .nav .back{display:none}
+}
+@media(max-width:520px){
+  .flow-lg{gap:22px}
+  .flow-lg .node+.node::before{width:22px}
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Public pages for search engines. Keep in step with work/*.html; the admin area stays out. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://shanza-portfolio-seven.vercel.app/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shanza-portfolio-seven.vercel.app/work/portfolio-website</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shanza-portfolio-seven.vercel.app/work/hotel-management-system</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shanza-portfolio-seven.vercel.app/work/quotation-calculator</loc><lastmod>2026-12-09</lastmod></url>
+</urlset>

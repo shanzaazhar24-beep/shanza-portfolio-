@@ -1,38 +1,38 @@
 /* ==========================================================================
-   projects.js — project filter, project cards and the details dialog.
+   projects.js — "More work": project filter, compact project cards and the
+   details dialog. Projects that have a case-study page (cs in data.js) are
+   shown as case studies in the HTML instead.
    Text is inserted via h() and links via safeUrl() (utils.js).
    ========================================================================== */
 (() => {
-  /* Link button, or a greyed-out placeholder when the URL is empty or unsafe */
-  const btn = (u, n, k) => {
+  /* A link button only when the URL is set and safe; otherwise nothing is shown */
+  const link = (u, n, k, label) => {
     const url = safeUrl(u);
-    return url
-      ? h('a', { class: `btn ${k} sm`, href: url, target: '_blank', rel: 'noopener' }, n)
-      : h('span', { class: `btn ${k} sm off`, 'aria-disabled': 'true', title: 'Link not added yet' }, n);
+    return url ? h('a', { class: `btn ${k} sm`, href: url, target: '_blank', rel: 'noopener', 'aria-label': label }, n) : null;
   };
 
+  /* Screenshot only when one is set */
   const shot = p => {
     const src = safeUrl(p.shot);
-    return h('div', { class: 'shot' }, src
-      ? h('img', { src, alt: `${p.t} screenshot`, loading: 'lazy' })
-      : [icon('img', 30), 'Screenshot placeholder']);
+    return src ? h('div', { class: 'shot' }, h('img', { src, alt: `${p.t} screenshot`, loading: 'lazy', width: 640, height: 400 })) : null;
   };
 
-  const card = (p, i) => h('article', { class: `c pc ${p.f ? 'f' : ''}` },
+  const card = (p, i) => h('article', { class: 'c pc' },
     shot(p),
     h('div', { class: 'pb' },
-      h('div', { class: 'cat' }, p.c[0], p.f ? h('span', { class: 'star' }, 'Featured') : null),
+      h('div', { class: 'cat' }, p.c[0]),
       h('h3', {}, p.t),
       h('p', {}, p.d),
-      h('ul', { class: 'kf' }, p.k.map(k => h('li', {}, k))),
       h('div', { class: 'tg' }, p.s.map(s => h('span', {}, s))),
       h('div', { class: 'pa' },
-        btn(p.live, 'Live Demo', 'p'),
-        btn(p.gh, 'GitHub', 'g'),
-        h('button', { type: 'button', class: 'btn g sm', 'data-i': i, 'aria-label': `View details: ${p.t}` }, 'View Details'))));
+        h('button', { type: 'button', class: 'btn g sm', 'data-i': i, 'aria-label': `View details: ${p.t}` }, 'View details'),
+        link(p.live, 'Live site', 'g', `${p.t}: live site (opens in a new tab)`),
+        link(p.gh, 'Code', 'g', `${p.t}: code on GitHub (opens in a new tab)`))));
+
+  const more = PJ.map((p, i) => ({ p, i })).filter(({ p }) => !p.cs);
 
   function draw(cat) {
-    const list = PJ.map((p, i) => ({ p, i })).filter(({ p }) => cat === 'All Projects' || p.c.includes(cat));
+    const list = more.filter(({ p }) => cat === 'All Projects' || p.c.includes(cat));
     $('#pj').replaceChildren(...list.map(({ p, i }) => card(p, i)));
     $('#pjn').textContent = `Showing ${list.length} project${list.length === 1 ? '' : 's'}`;   // announced to screen readers
   }

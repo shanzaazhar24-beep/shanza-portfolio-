@@ -45,7 +45,7 @@ for (const theme of ['dark', 'light']) {
         await page.keyboard.press('Escape');
       }
 
-      await page.locator('#pj [data-i="0"]').click();
+      await page.locator('#pj [data-i]').first().click();
       await scan(page, 'project dialog');
     });
   }
@@ -124,12 +124,34 @@ test('required fields are exposed as required', async ({ page }) => {
   await expect(page.locator('#types')).toHaveAttribute('aria-required', 'true');
 });
 
-test('theme button says which mode it switches to', async ({ page }) => {
+test('theme switch: the button names the current choice and opens System / Light / Dark', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await open(page);
-  await expect(page.locator('#theme')).toHaveAttribute('aria-label', 'Switch to light mode');
+  const btn = page.locator('#theme');
+  await expect(btn).toHaveAttribute('aria-label', 'Theme: System (dark). Change theme');
+  await expect(btn).toHaveAttribute('aria-expanded', 'false');
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#theme-system')).toBeFocused();   // focus goes to the current choice
+  await expect(page.locator('#theme-system')).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('#theme-light')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(btn).toBeFocused();
+  await expect(btn).toHaveAttribute('aria-label', 'Theme: Light. Change theme');
+  await expect(page.locator('#tmenu')).toBeHidden();
+  // Escape closes the panel and returns focus to the button
+  await btn.click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#tmenu')).toBeHidden();
+  await expect(btn).toBeFocused();
+});
+
+test('axe: theme panel open', async ({ page }) => {
+  await open(page);
   await page.click('#theme');
-  await expect(page.locator('#theme')).toHaveAttribute('aria-label', 'Switch to dark mode');
+  await scan(page, 'theme panel');
 });
 
 test('active menu link is marked aria-current', async ({ page }) => {
@@ -140,14 +162,15 @@ test('active menu link is marked aria-current', async ({ page }) => {
   await expect(page.locator('#menu a[aria-current]')).toHaveCount(1);
 });
 
-test('mobile menu contains a Hire Me button that closes the menu', async ({ page }) => {
+test('mobile menu contains a Start a project button that closes the menu', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await open(page);
   await page.click('#burger');
   const hire = page.locator('#menu .m-only a');
   await expect(hire).toBeVisible();
+  await expect(hire).toHaveText('Start a project');
   await hire.click();
   await expect(page.locator('#menu')).toBeHidden();
   await page.setViewportSize({ width: 1280, height: 800 });
-  await expect(hire).toBeHidden();   // desktop has its own Hire Me button
+  await expect(hire).toBeHidden();   // desktop has its own Start a project button
 });

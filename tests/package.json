@@ -5,7 +5,8 @@
   "scripts": {
     "test": "playwright test",
     "images": "node tools/generate-images.js",
-    "check:supabase": "node tools/check-supabase.js"
+    "check:supabase": "node tools/check-supabase.js",
+    "shots": "node tools/case-shots.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -1,7 +1,8 @@
 # Allow all search engines, except the private admin area and the API.
-# After deployment, add the sitemap line with your live address, e.g.:
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+# If the site moves to its own domain, update the sitemap address below.
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
+
+Sitemap: https://shanza-portfolio-seven.vercel.app/sitemap.xml
